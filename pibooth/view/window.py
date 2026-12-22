@@ -10,9 +10,35 @@ import pygame
 from pygame import gfxdraw
 from PIL.Image import Resampling
 from pibooth import pictures, fonts
-from pibooth.view import background
+from pibooth.view import background, theboex, theboex_box, theboex_comic
 from pibooth.utils import LOGGER
 from pibooth.pictures import sizing
+
+
+# Modules defining the views of each theme (a view missing in a theme is
+# taken from the default one)
+THEMES = {'pibooth': (background,),
+          'theboex': (theboex, background),
+          'theboex-box': (theboex_box, background),
+          'theboex-comic': (theboex_comic, background)}
+
+
+class Views(object):
+
+    """Give access to the view classes of a theme.
+    """
+
+    def __init__(self, theme):
+        if theme not in THEMES:
+            raise ValueError("Unknown theme '{}' (choose among {})".format(theme, ', '.join(THEMES)))
+        self.name = theme
+        self._modules = THEMES[theme]
+
+    def __getattr__(self, name):
+        for module in self._modules:
+            if hasattr(module, name):
+                return getattr(module, name)
+        raise AttributeError(name)
 
 
 # SDL video drivers drawing directly on the screen, without desktop
@@ -50,6 +76,7 @@ class PiWindow(object):
         self.text_color = text_color
         self.arrow_location = arrow_location
         self.arrow_offset = arrow_offset
+        self.views = Views('pibooth')
 
         # Prepare the pygame module for use
         if 'SDL_VIDEO_WINDOW_POS' not in os.environ:
@@ -248,16 +275,16 @@ class PiWindow(object):
         """Show failure view in case of exception.
         """
         self._capture_number = (0, self._capture_number[1])
-        self._update_background(background.OopsBackground())
+        self._update_background(self.views.OopsBackground())
 
     def show_intro(self, pil_image=None, with_print=True):
         """Show introduction view.
         """
         self._capture_number = (0, self._capture_number[1])
         if with_print and pil_image:
-            self._update_background(background.IntroWithPrintBackground(self.arrow_location, self.arrow_offset))
+            self._update_background(self.views.IntroWithPrintBackground(self.arrow_location, self.arrow_offset))
         else:
-            self._update_background(background.IntroBackground(self.arrow_location, self.arrow_offset))
+            self._update_background(self.views.IntroBackground(self.arrow_location, self.arrow_offset))
 
         if pil_image:
             self._update_foreground(pil_image, self.RIGHT)
@@ -270,15 +297,15 @@ class PiWindow(object):
         """
         self._capture_number = (0, self._capture_number[1])
         if not selected:
-            self._update_background(background.ChooseBackground(choices, self.arrow_location, self.arrow_offset))
+            self._update_background(self.views.ChooseBackground(choices, self.arrow_location, self.arrow_offset))
         else:
-            self._update_background(background.ChosenBackground(choices, selected))
+            self._update_background(self.views.ChosenBackground(choices, selected))
 
     def show_another(self):
         """Show the 'another capture?' view (session mode).
         """
         self._capture_number = (0, self._capture_number[1])
-        self._update_background(background.AnotherBackground(self.arrow_location, self.arrow_offset))
+        self._update_background(self.views.AnotherBackground(self.arrow_location, self.arrow_offset))
 
     def show_image(self, pil_image=None, pos=CENTER):
         """Show PIL image as it (no resize).
@@ -298,13 +325,13 @@ class PiWindow(object):
         """Show wait view.
         """
         self._capture_number = (0, self._capture_number[1])
-        self._update_background(background.ProcessingBackground())
+        self._update_background(self.views.ProcessingBackground())
 
     def show_print(self, pil_image=None):
         """Show print view (image resized on the left).
         """
         self._capture_number = (0, self._capture_number[1])
-        self._update_background(background.PrintBackground(self.arrow_location,
+        self._update_background(self.views.PrintBackground(self.arrow_location,
                                                            self.arrow_offset))
         if pil_image:
             self._update_foreground(pil_image, self.LEFT)
@@ -314,13 +341,13 @@ class PiWindow(object):
         """
         self._capture_number = (0, self._capture_number[1])
         if pil_image:
-            bg = background.FinishedWithImageBackground(pil_image.size)
+            bg = self.views.FinishedWithImageBackground(pil_image.size)
             if self._buffered_images.get(str(bg), bg).foreground_size != pil_image.size:
                 self._buffered_images.pop(str(bg))  # Drop cache, foreground size ratio has changed
-            self._update_background(background.FinishedWithImageBackground(pil_image.size))
+            self._update_background(self.views.FinishedWithImageBackground(pil_image.size))
             self._update_foreground(pil_image, self.FULLSCREEN)
         else:
-            self._update_background(background.FinishedBackground())
+            self._update_background(self.views.FinishedBackground())
 
     @contextlib.contextmanager
     def flash(self, count):
@@ -355,7 +382,7 @@ class PiWindow(object):
             raise ValueError("Total number of captures shall be greater than 0")
 
         self._capture_number = (current_nbr, total_nbr)
-        self._update_background(background.CaptureBackground())
+        self._update_background(self.views.CaptureBackground())
         if self._current_foreground:
             self._update_foreground(*self._current_foreground)
         pygame.display.update()
@@ -412,6 +439,13 @@ class PiWindow(object):
             self.toggle_fullscreen_surface()
 
         self.update()
+
+    def set_theme(self, theme):
+        """Select the theme of the views ('pibooth' or 'theboex').
+        """
+        if theme != self.views.name:
+            self.views = Views(theme)
+            self.drop_cache()
 
     def drop_cache(self):
         """Drop all cached background and foreground to force

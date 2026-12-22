@@ -29,6 +29,8 @@ from pibooth.plugins import create_plugin_manager
 from pibooth.plugins.burnin_plugin import BurnInPlugin
 from pibooth.view import PiWindow
 from pibooth.view.pinpad import PinPad, GRANTED, CANCELLED
+from pibooth.view import theboex
+from pibooth.view.window import THEMES
 from pibooth.config import PiConfigParser, PiConfigMenu
 from pibooth.printer import PRINTER_TASKS_UPDATED, Printer
 
@@ -185,6 +187,13 @@ class PiApplication(object):
         self._window.arrow_location = self._config.get('WINDOW', 'arrows')
         self._window.arrow_offset = self._config.getint('WINDOW', 'arrows_x_offset')
         self._window.text_color = self._config.gettyped('WINDOW', 'text_color')
+        self._window.set_theme(self._config.get('WINDOW', 'theme'))
+        theme = THEMES[self._config.get('WINDOW', 'theme')][0]
+        if hasattr(theme, 'YELLOW'):
+            # The theme defines its font and colors (counters, countdown)
+            fonts.CURRENT = fonts.get_filename(theboex.FONT)
+            self._window.text_color = theme.YELLOW
+            self._window.bg_color = theme.GROUND
         self._window.drop_cache()
 
         # Handle window size

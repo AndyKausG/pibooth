@@ -105,3 +105,32 @@ def test_kiosk_window_is_always_fullscreen(monkeypatch):
     assert win.surface.get_flags() & pygame.FULLSCREEN
     win.toggle_fullscreen()  # No window to go back to
     assert win.is_fullscreen
+
+
+@pytest.fixture(params=['theboex', 'theboex-box', 'theboex-comic'])
+def theboex_win(init, request):
+    win = PiWindow("TheBoex", (800, 480))
+    win.set_theme(request.param)
+    yield win
+    win.set_theme('pibooth')
+
+
+@pytest.mark.parametrize('view', ['show_oops', 'show_intro', 'show_another', 'show_work_in_progress',
+                                  'show_finished'])
+def test_theboex_views(theboex_win, view):
+    getattr(theboex_win, view)()
+    assert type(theboex_win._current_background).__module__.startswith('pibooth.view.theboex')
+
+
+def test_theboex_intro_with_picture(theboex_win, captures_portrait):
+    theboex_win.show_intro(captures_portrait[0], with_print=True)
+
+
+def test_theboex_falls_back_to_default_views(theboex_win):
+    theboex_win.show_choice((1, 4))  # Not drawn by the theme: default view
+    assert type(theboex_win._current_background).__module__ == 'pibooth.view.background'
+
+
+def test_unknown_theme(init):
+    with pytest.raises(ValueError):
+        WIN.set_theme('rainbow')
