@@ -23,6 +23,12 @@ class PrinterPlugin(object):
                                        cfg.getfloat('PRINTER', 'print_sharpen')))
         app.count.printed += 1
         app.count.remaining_duplicates -= 1
+        # Counted down for each printed sheet, reset when a cassette is inserted
+        app.count.paper_left = max(0, app.count.paper_left - 1)
+        if app.count.paper_left == 0:
+            LOGGER.warning("Paper cassette probably empty: insert a new one and reset the counter in the menu")
+        elif app.count.paper_left <= cfg.getint('PRINTER', 'paper_warning'):
+            LOGGER.warning("Paper low: %s print(s) left in the cassette", app.count.paper_left)
 
     @pibooth.hookimpl
     def pibooth_cleanup(self, app):
@@ -36,7 +42,8 @@ class PrinterPlugin(object):
 
     @pibooth.hookimpl
     def state_wait_do(self, cfg, app, events):
-        if app.find_print_event(events) and app.previous_picture_file and app.printer.is_installed():
+        if app.find_print_event(events) and app.previous_picture_file and app.printer.is_installed()\
+                and cfg.printing_mode() != 'off':
 
             if app.count.remaining_duplicates <= 0:
                 LOGGER.warning("Too many duplicates sent to the printer (%s max)",
@@ -57,7 +64,7 @@ class PrinterPlugin(object):
     @pibooth.hookimpl
     def state_processing_do(self, cfg, app):
         if app.previous_picture_file and app.printer.is_ready():
-            number = cfg.gettyped('PRINTER', 'auto_print')
+            number = cfg.auto_print_count()
             if number == 'max':
                 number = cfg.getint('PRINTER', 'max_duplicates')
             for i in range(number):

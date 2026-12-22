@@ -9,6 +9,7 @@ from pibooth.plugins.camera_plugin import CameraPlugin
 from pibooth.plugins.lights_plugin import LightsPlugin
 from pibooth.plugins.picture_plugin import PicturePlugin
 from pibooth.plugins.printer_plugin import PrinterPlugin
+from pibooth.plugins.selftest_plugin import SelfTestPlugin
 from pibooth.plugins.session_plugin import SessionPlugin
 from pibooth.plugins.view_plugin import ViewPlugin
 
@@ -69,7 +70,8 @@ class PiPluginManager(pluggy.PluginManager):
                 LOGGER.debug("Plugin found at '%s'", path)
                 plugins.append(plugin)
 
-        plugins += [LightsPlugin(self),  # Last called
+        plugins += [SelfTestPlugin(self),  # Last called (trylast at startup)
+                    LightsPlugin(self),
                     ViewPlugin(self),
                     PrinterPlugin(self),
                     PicturePlugin(self),

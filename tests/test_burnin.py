@@ -60,6 +60,8 @@ class CameraPlugin(object):
 
 
 def run_burnin(tmpdir, sessions, options=None, plugins=()):
+    from pibooth.plugins import selftest_plugin
+    selftest_plugin.wait = lambda seconds: None  # No pause on the self test screen
     pm = create_plugin_manager()
     cfg = PiConfigParser(str(tmpdir.join('pibooth.cfg')), pm)
     cam_plugin = CameraPlugin()
@@ -130,9 +132,8 @@ def test_fixed_mode_end_to_end(tmpdir):
 
 
 def test_layout_templates_end_to_end(tmpdir):
-    app, burnin, camera = run_burnin(tmpdir, 4, {('PICTURE', 'session_mode'): 'True',
-                                                 ('PICTURE', 'layout_style'): 'hochzeit',
-                                                 ('PICTURE', 'layout_names'): 'Anna & Ben'})
+    app, burnin, camera = run_burnin(tmpdir, 4, {('EVENT', 'style'): 'hochzeit',
+                                                 ('EVENT', 'names'): 'Anna & Ben'})
     assert burnin.done == 4 and not burnin.errors
     pictures = [f for f in tmpdir.join('pictures').listdir() if f.ext == '.jpg']
     assert len(pictures) == 4
@@ -142,9 +143,21 @@ def test_layout_templates_end_to_end(tmpdir):
 
 
 def test_print_test_sheet(tmpdir):
-    from pibooth.booth import print_test_sheet
+    from pibooth.printer import print_test_sheet
     app, burnin, camera = run_burnin(tmpdir, 1)
-    filename = print_test_sheet(app._config)
+    filename = print_test_sheet(app._config, app.printer)
     from PIL import Image as PilImage
     with PilImage.open(filename) as image:
         assert image.size == (1181, 1748)
+
+
+def test_paper_counter_counts_down(tmpdir):
+    app, burnin, camera = run_burnin(tmpdir, 2, {('EVENT', 'style'): 'party', ('EVENT', 'printing'): 'auto'})
+    assert burnin.done == 2
+    if app.printer.is_installed():
+        assert app.count.paper_left == app._config.getint('PRINTER', 'paper_capacity') - app.count.printed
+
+
+def test_selftest_runs_at_startup(tmpdir):
+    app, burnin, camera = run_burnin(tmpdir, 1)
+    assert {'camera', 'disk', 'clock'} <= {check.name for check in app.selftest}

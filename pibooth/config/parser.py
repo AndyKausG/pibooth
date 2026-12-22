@@ -50,6 +50,32 @@ def desktop_quote(arg):
 
 
 DEFAULT = odict((
+    ("EVENT",
+        odict((
+            ("style",
+                ('',
+                 "Occasion of the event: picks the print layouts and lets the guests take as many photos as they "
+                 "want ('hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', 'weihnachten', 'party', "
+                 "'magazin', 'konzert', 'firma', 'popart', 'comic', 'collage', 'kontaktabzug', 'destijl'; empty for "
+                 "the classic pibooth behavior)",
+                 "Occasion", ['', 'hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', 'weihnachten',
+                              'party', 'magazin', 'konzert', 'firma', 'popart', 'comic', 'collage',
+                              'kontaktabzug', 'destijl'])),
+            ("names",
+                ('',
+                 "Names printed on the pictures (e.g. 'Anna & Ben')",
+                 "Names", "")),
+            ("age",
+                ('',
+                 "Age printed for a birthday (empty: none)",
+                 "Age", "")),
+            ("printing",
+                ('',
+                 "Printing: 'auto' (each picture printed), 'ask' (printed when the guest chooses it), 'off' (no "
+                 "print at all), empty to use the [PRINTER] options",
+                 "Printing", ['', 'auto', 'ask', 'off'])),
+        ))
+     ),
     ("GENERAL",
         odict((
             ("language",
@@ -87,6 +113,18 @@ DEFAULT = odict((
             ("menu_pin",
                 ('',
                  "PIN (digits only) asked before opening the settings menu, empty if none",
+                 None, None)),
+            ("menu_expert",
+                (False,
+                 "Show all the options in the settings menu (else only the event, the printing and the shutdown)",
+                 None, None)),
+            ("selftest",
+                (True,
+                 "Check the camera, the printer, the paper, the disk and the clock at startup and show the problems",
+                 None, None)),
+            ("selftest_capture",
+                (True,
+                 "Take a test capture at startup to check the flash (needs 'selftest')",
                  None, None)),
             ("menu_timeout",
                 (0,
@@ -191,43 +229,27 @@ DEFAULT = odict((
             ("auto_exposure",
                 (False,
                  "Correct the exposure of the printed picture from the brightness of the faces (raw captures unchanged)",
-                 "Auto exposure", ['True', 'False'])),
+                 None, None)),
             ("skip_dark_captures",
                 (True,
                  "Leave the nearly black captures (flash not fired) out of the printed picture",
-                 "Skip dark captures", ['True', 'False'])),
-            ("layout_style",
-                ('',
-                 "Print layout style from the templates: 'hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', "
-                 "'weihnachten', 'party', 'magazin', 'konzert', 'firma', 'popart', 'comic', 'collage', 'kontaktabzug', "
-                 "'destijl' (empty for the classic picture)",
-                 "Layout style", ['', 'hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', 'weihnachten',
-                                  'party', 'magazin', 'konzert', 'firma', 'popart', 'comic', 'collage',
-                                  'kontaktabzug', 'destijl'])),
+                 None, None)),
             ("layout_directory",
                 ('',
                  "Directory of additional layout templates (JSON files)",
                  None, None)),
-            ("layout_names",
-                ('',
-                 "Layout text: names of the guests of honor (e.g. 'Anna & Ben')",
-                 "Layout names", "")),
             ("layout_event",
                 ('',
                  "Layout text: name of the event",
-                 "Layout event", "")),
+                 None, None)),
             ("layout_date",
                 ('',
                  "Layout text: date of the event (empty: date of the day)",
-                 "Layout date", "")),
+                 None, None)),
             ("layout_place",
                 ('',
                  "Layout text: place of the event",
-                 "Layout place", "")),
-            ("layout_age",
-                ('',
-                 "Layout text: age for a birthday",
-                 "Layout age", "")),
+                 None, None)),
             ("layout_verse",
                 ('',
                  "Layout text: verse (confirmation)",
@@ -251,7 +273,7 @@ DEFAULT = odict((
             ("layout_bubble",
                 ('',
                  "Layout text: speech bubble of the comic (empty: text of the template)",
-                 "Layout bubble", "")),
+                 None, None)),
             ("layout_accent",
                 ('',
                  "Layout accent color as '#RRGGBB' (empty: color of the template)",
@@ -363,14 +385,22 @@ DEFAULT = odict((
             ("print_gamma",
                 (1.0,
                  "Gamma applied to the printed file (below 1 brightens: dye sublimation printers print darker)",
-                 "Print gamma", ['0.7', '0.8', '0.85', '0.9', '0.95', '1.0'])),
+                 None, None)),
             ("print_saturation",
                 (1.0,
                  "Color saturation applied to the printed file (1.0 unchanged)",
-                 "Print saturation", ['1.0', '1.1', '1.15', '1.2', '1.3'])),
+                 None, None)),
             ("print_sharpen",
                 (0.0,
                  "Sharpening applied to the printed file (0.0 none, 1.0 strong)",
+                 None, None)),
+            ("paper_capacity",
+                (54,
+                 "Prints of a paper and ink cassette (Selphy: 54 or 108): the remaining prints are counted down",
+                 "Prints per cassette", ['18', '36', '54', '108'])),
+            ("paper_warning",
+                (10,
+                 "Number of remaining prints from which the paper is reported low",
                  None, None)),
             ("pictures_per_page",
                 (1,
@@ -602,6 +632,44 @@ class PiConfigParser(RawConfigParser):
             return ast.literal_eval(value)
         except (ValueError, SyntaxError):
             return value
+
+    def event_style(self):
+        """Return the layout style of the event (empty if none).
+        """
+        return self.get('EVENT', 'style').strip('"')
+
+    def is_session_mode(self):
+        """Return True if the guests take as many captures as they want: the
+        shooting mode is enabled or an event style is chosen.
+        """
+        return self.getboolean('PICTURE', 'session_mode') or bool(self.event_style())
+
+    def printing_mode(self):
+        """Return the printing mode of the event: 'auto', 'ask', 'off' or ''
+        (the [PRINTER] options apply).
+        """
+        return self.get('EVENT', 'printing').strip('"').lower()
+
+    def auto_print_count(self):
+        """Return the number of copies printed automatically (or 'max').
+        """
+        mode = self.printing_mode()
+        if mode == 'auto':
+            number = self.gettyped('PRINTER', 'auto_print')
+            return number if number == 'max' or number > 0 else 1
+        if mode in ('ask', 'off'):
+            return 0
+        return self.gettyped('PRINTER', 'auto_print')
+
+    def print_view_delay(self):
+        """Return how long the guests are asked to print (0 if not asked).
+        """
+        mode = self.printing_mode()
+        if mode == 'ask':
+            return self.getfloat('PRINTER', 'printer_delay') or 10.0
+        if mode in ('auto', 'off'):
+            return 0.0
+        return self.getfloat('PRINTER', 'printer_delay')
 
     def getpath(self, section, option):
         """Get a path from config, evaluate the absolute path from configuration

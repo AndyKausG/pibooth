@@ -41,7 +41,7 @@ class SessionPlugin(object):
     @pibooth.hookimpl
     def state_preview_enter(self, cfg, app):
         if not app.session or app.session.closed:
-            if cfg.getboolean('PICTURE', 'session_mode'):
+            if cfg.is_session_mode():
                 app.session = Session(cfg.getint('PICTURE', 'session_max_captures'))
             else:
                 app.session = Session(app.capture_nbr)

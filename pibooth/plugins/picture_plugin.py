@@ -48,9 +48,10 @@ class PicturePlugin(object):
         if not date:
             date = datetime.strptime(app.capture_date, "%Y-%m-%d-%H-%M-%S").strftime('%d.%m.%Y')
         variables = {'date': date}
-        for name in ('names', 'event', 'place', 'age', 'accent', 'verse', 'verse_ref', 'claim', 'url',
-                     'bubble'):
+        for name in ('event', 'place', 'accent', 'verse', 'verse_ref', 'claim', 'url', 'bubble'):
             variables[name] = cfg.get('PICTURE', 'layout_' + name).strip('"')
+        for name in ('names', 'age'):
+            variables[name] = cfg.get('EVENT', name).strip('"')
         variables['logo'] = cfg.getpath('PICTURE', 'layout_logo')
         return variables
 
@@ -58,7 +59,7 @@ class PicturePlugin(object):
         """Build the final picture with a layout template, return None if the
         style has no template.
         """
-        style = cfg.get('PICTURE', 'layout_style').strip('"')
+        style = cfg.event_style()
         template = layouts.choose(self._get_templates(cfg), style, len(captures))
         if not template:
             LOGGER.warning("No layout template of style '%s' for %s capture(s)", style, len(captures))
@@ -150,7 +151,7 @@ class PicturePlugin(object):
         LOGGER.info("Saving raw captures")
         captures = app.camera.get_captures()
 
-        if cfg.getboolean('PICTURE', 'session_mode'):
+        if cfg.is_session_mode():
             # All captures are saved, at most 4 of them are assembled
             assembled = pick_captures(captures, 4)
             app.capture_nbr = len(assembled)
@@ -185,7 +186,7 @@ class PicturePlugin(object):
                 capture.save(osp.join(rawdir, "pibooth{:03}.jpg".format(count)))
 
         picture = None
-        if cfg.get('PICTURE', 'layout_style').strip('"'):
+        if cfg.event_style():
             picture = self._build_from_template(cfg, app, assembled)
         if picture is not None:
             app.previous_picture = picture

@@ -11,6 +11,7 @@ import pibooth
 from pibooth import fonts
 from pibooth.utils import LOGGER, get_event_pos
 from pibooth.config.parser import DEFAULT
+from pibooth.printer import print_test_sheet
 
 
 THEME_WHITE = pgm.themes.Theme(
@@ -124,10 +125,15 @@ class PiConfigMenu(object):
         self._keyboard = None
         self._surface = None
 
-        for name in DEFAULT:
-            submenu = self._build_submenu(name)
-            if len(submenu._widgets) > 2:
-                self._main_menu.add.button(submenu.get_title(), submenu)
+        if self.cfg.getboolean('GENERAL', 'menu_expert'):
+            for name in DEFAULT:
+                submenu = self._build_submenu(name)
+                if len(submenu._widgets) > 2:
+                    self._main_menu.add.button(submenu.get_title(), submenu)
+        else:
+            # Simple menu: what changes from an event to another
+            self._main_menu.add.button("Event", self._build_submenu('EVENT'))
+            self._main_menu.add.button("Printing", self._build_submenu_printing())
         self._main_menu.add.button('Shutdown', self._build_submenu_shutdown())
         self._main_menu.add.button('Exit', self._on_exit)
         self._main_menu.add.vertical_margin(20)
@@ -146,15 +152,44 @@ class PiConfigMenu(object):
         menu.add.button("Yes, shut down", self._on_shutdown)
         return menu
 
-    def _build_submenu(self, section):
-        """Build sub-menu"""
+    def _build_submenu_printing(self):
+        """Printing options of the simple menu, paper counter and test print.
+        """
+        menu = self._build_submenu('PRINTER', ('paper_capacity',), title="Printing")
+        self._add_paper_widgets(menu)
+        return menu
+
+    def _add_paper_widgets(self, menu):
+        if not self.app.printer.is_installed():
+            menu.add.label("No printer found")
+            return
+        label = menu.add.label(self._paper_text())
+        menu.add.vertical_margin(10)
+        menu.add.button("New cassette inserted", self._on_new_cassette, label)
+        menu.add.button("Test print", self._on_test_print)
+
+    def _paper_text(self):
+        return "Prints left (estimate): {}".format(self.app.count.paper_left)
+
+    def _on_new_cassette(self, label):
+        self.app.count.paper_left = self.cfg.getint('PRINTER', 'paper_capacity')
+        label.set_title(self._paper_text())
+
+    def _on_test_print(self):
+        try:
+            print_test_sheet(self.cfg, self.app.printer)
+        except IOError as ex:
+            LOGGER.warning("Test print not possible: %s", ex)
+
+    def _build_submenu(self, section, names=None, title=None):
+        """Build sub-menu (with the given options only if 'names')."""
         length = 0
         for name, option in DEFAULT[section].items():
             if option[2] and length < len(option[2]):
                 length = len(option[2])
         pattern = '{:.<' + str(max(length + 2, 25)) + '} '
 
-        menu = pgm.Menu(title=section.capitalize(),
+        menu = pgm.Menu(title=title or section.capitalize(),
                         width=self.size[0],
                         height=self.size[1],
                         theme=SUBTHEME1_DARK,
@@ -162,6 +197,8 @@ class PiConfigMenu(object):
         menu.add.vertical_margin(20)
 
         for name, option in DEFAULT[section].items():
+            if names is not None and name not in names:
+                continue
             if option[2]:
                 title = pattern.format(option[2])
                 if isinstance(option[3], str):
@@ -205,7 +242,9 @@ class PiConfigMenu(object):
                                 self._build_submenu_plugins("Plugins"),
                                 margin=(self.size[0] // 2 - 105, 0))
 
-        if section.lower() == 'printer' and self.app.printer.is_installed():
+        if section.lower() == 'printer' and names is None:
+            self._add_paper_widgets(menu)
+        if section.lower() == 'printer' and names is None and self.app.printer.is_installed():
             menu.add.vertical_margin(40)
             menu.add.button("Printer queue",
                             self._build_submenu_printer("Printer queue"),

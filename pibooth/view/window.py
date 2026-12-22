@@ -301,6 +301,16 @@ class PiWindow(object):
         else:
             self._update_background(self.views.ChosenBackground(choices, selected))
 
+    def show_selftest(self, problems):
+        """Show the result of the self test at startup.
+
+        :param problems: messages of the failed checks (empty if all is ok)
+        :type problems: list
+        """
+        self._capture_number = (0, self._capture_number[1])
+        self._update_background(self.views.SelfTestBackground(problems))
+        pygame.display.update()
+
     def show_another(self):
         """Show the 'another capture?' view (session mode).
         """

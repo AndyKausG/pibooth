@@ -20,6 +20,9 @@ class ConfigStub(object):
     def getboolean(self, section, option):
         return bool(self.values[(section, option)])
 
+    def is_session_mode(self):
+        return self.getboolean('PICTURE', 'session_mode')
+
     def getint(self, section, option):
         return int(self.values[(section, option)])
 

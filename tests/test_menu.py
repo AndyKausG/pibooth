@@ -16,7 +16,7 @@ from pibooth.view.window import PiWindow
 class ApplicationMock:
 
     def __init__(self, tmpdir, printer):
-        self.count = Counters(str(tmpdir.join('counters.json')), taken=0, printed=0, forgotten=0)
+        self.count = Counters(str(tmpdir.join('counters.json')), taken=0, printed=0, forgotten=0, paper_left=54)
         self.printer = printer
         self.enabled = []
         self.disabled = []
@@ -35,6 +35,7 @@ def menu(tmpdir, printer):
     pm.load_all_plugins([], [])
     language.init(str(tmpdir.join('translations.cfg')))
     pm.hook.pibooth_configure(cfg=cfg)
+    cfg.set('GENERAL', 'menu_expert', 'True')  # All the options
     win = PiWindow("Test", (800, 480))
     menu = PiConfigMenu(pm, cfg, ApplicationMock(tmpdir, printer), win)
     menu.show()
@@ -394,3 +395,27 @@ def test_shutdown_command(menu, monkeypatch, returncodes, expected):
     menu._on_shutdown()
     assert calls == expected
     assert not menu.is_shown()
+
+
+def test_simple_menu_by_default(tmpdir, printer):
+    pm = create_plugin_manager()
+    cfg = PiConfigParser(str(tmpdir.join('pibooth.cfg')), pm)
+    pm.load_all_plugins([], [])
+    language.init(str(tmpdir.join('translations.cfg')))
+    pm.hook.pibooth_configure(cfg=cfg)
+    menu = PiConfigMenu(pm, cfg, ApplicationMock(tmpdir, printer), PiWindow("Test", (800, 480)))
+    assert button_titles(menu._main_menu) == ["Event", "Printing", "Shutdown", "Exit"]
+
+
+def test_expert_menu(menu):
+    assert {"Event", "General", "Printer"} <= set(button_titles(menu._main_menu))
+
+
+def test_new_cassette_resets_the_paper_counter(menu):
+    menu.app.count.paper_left = 3
+    submenu = menu._build_submenu_printing()
+    label = [w for w in submenu.get_widgets() if isinstance(w, pgm.widgets.Label)][0]
+    assert label.get_title().endswith(': 3')
+    menu._on_new_cassette(label)
+    assert menu.app.count.paper_left == 54
+    assert label.get_title().endswith(': 54')

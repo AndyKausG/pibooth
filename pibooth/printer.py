@@ -9,6 +9,7 @@ try:
 except ImportError:
     cups = None  # CUPS is optional
 
+import os
 import tempfile
 import os.path as osp
 
@@ -99,6 +100,23 @@ class Printer(object):
             return True
         return self.count.printed < self.max_pages
 
+    def get_state(self):
+        """Return (ok, message) for the CUPS printer state: not ok when the
+        printer is stopped or reports an error (no paper, no ink...).
+        """
+        if not self.is_installed():
+            return False, ''
+        try:
+            attrs = self._conn.getPrinters()[self.name]
+        except Exception as ex:  # pylint: disable=broad-except
+            return False, str(ex)
+        reasons = [reason for reason in attrs.get('printer-state-reasons', [])
+                   if reason not in ('none', '') and not reason.endswith('-report')]
+        stopped = attrs.get('printer-state') == 5  # IPP_PRINTER_STOPPED
+        if stopped or reasons:
+            return False, attrs.get('printer-state-message') or ', '.join(reasons) or 'stopped'
+        return True, ''
+
     def print_file(self, filename, copies=1, adjust=None):
         """Send a file to the CUPS server to the default printer.
 
@@ -158,3 +176,30 @@ class Printer(object):
         """
         if self._notifier:
             self._notifier.unsubscribe_all()
+
+
+def print_test_sheet(config, printer=None, photo=''):
+    """Create a print test sheet from the photo (the last raw capture by
+    default) and send it to the printer. Return the path of the sheet.
+    """
+    if not photo:
+        candidates = []
+        for savedir in config.gettuple('GENERAL', 'directory', 'path'):
+            for root, _, files in os.walk(osp.join(savedir, 'raw')):
+                candidates += [osp.join(root, name) for name in files if name.lower().endswith('.jpg')]
+        if not candidates:
+            raise IOError("No capture found: give the path of a photo")
+        photo = max(candidates, key=osp.getmtime)
+    with Image.open(photo) as image:
+        sheet = tone.test_sheet(image)
+    filename = osp.join(osp.dirname(config.filename), 'print-test.jpg')
+    sheet.save(filename, 'JPEG', quality=95, dpi=(300, 300))
+    LOGGER.info("Print test sheet created from '%s': %s", photo, filename)
+    if printer is None:
+        printer = Printer(config.get('PRINTER', 'printer_name'), -1, config.gettyped('PRINTER', 'printer_options'))
+    if printer.is_installed():
+        printer.print_file(filename)
+        LOGGER.info("Print test sheet sent to the printer '%s'", printer.name)
+    else:
+        LOGGER.warning("No printer: print the sheet yourself")
+    return filename

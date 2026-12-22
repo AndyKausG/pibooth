@@ -53,17 +53,21 @@ class ViewPlugin(object):
         else:
             previous_picture = app.previous_picture
 
-        win.show_intro(previous_picture, app.printer.is_ready()
-                       and app.count.remaining_duplicates > 0)
+        win.show_intro(previous_picture, self._can_reprint(cfg, app))
         if app.printer.is_installed():
             win.set_print_number(len(app.printer.get_all_tasks()), not app.printer.is_ready())
 
+    @staticmethod
+    def _can_reprint(cfg, app):
+        """Return True if the guests may print the previous picture again.
+        """
+        return cfg.printing_mode() != 'off' and app.printer.is_ready() and app.count.remaining_duplicates > 0
+
     @pibooth.hookimpl
-    def state_wait_do(self, app, win, events):
+    def state_wait_do(self, cfg, app, win, events):
         if app.previous_animated and self.animated_frame_timer.is_timeout():
             previous_picture = next(app.previous_animated)
-            win.show_intro(previous_picture, app.printer.is_ready()
-                           and app.count.remaining_duplicates > 0)
+            win.show_intro(previous_picture, self._can_reprint(cfg, app))
             self.animated_frame_timer.start()
         else:
             previous_picture = app.previous_picture
@@ -74,13 +78,12 @@ class ViewPlugin(object):
             win.set_print_number(len(tasks), not app.printer.is_ready())
 
         if app.find_print_event(events) or (win.get_image() and not previous_picture):
-            win.show_intro(previous_picture, app.printer.is_ready()
-                           and app.count.remaining_duplicates > 0)
+            win.show_intro(previous_picture, self._can_reprint(cfg, app))
 
     @pibooth.hookimpl
     def state_wait_validate(self, cfg, app, events):
         if app.find_capture_event(events):
-            if cfg.getboolean('PICTURE', 'session_mode'):
+            if cfg.is_session_mode():
                 return 'preview'
             if len(app.capture_choices) > 1:
                 return 'choose'
@@ -126,7 +129,7 @@ class ViewPlugin(object):
 
     @staticmethod
     def _show_capture_number(cfg, app, win, count):
-        if cfg.getboolean('PICTURE', 'session_mode'):
+        if cfg.is_session_mode():
             # No known total: one filled dot per capture of the session
             win.set_capture_number(count, count)
         else:
@@ -147,7 +150,7 @@ class ViewPlugin(object):
 
     @pibooth.hookimpl
     def state_capture_validate(self, cfg, app):
-        if cfg.getboolean('PICTURE', 'session_mode'):
+        if cfg.is_session_mode():
             # The session plugin counts the capture on exit of this state
             if app.session.max_captures is not None and self.count >= app.session.max_captures:
                 LOGGER.info("Session full (%s captures)", self.count)
@@ -183,7 +186,7 @@ class ViewPlugin(object):
 
     @pibooth.hookimpl
     def state_processing_validate(self, cfg, app):
-        if app.printer.is_ready() and cfg.getfloat('PRINTER', 'printer_delay') > 0\
+        if app.printer.is_ready() and cfg.print_view_delay() > 0\
                 and app.count.remaining_duplicates > 0:
             return 'print'
         return 'finish'  # Can not print
@@ -195,7 +198,7 @@ class ViewPlugin(object):
         win.set_print_number(len(app.printer.get_all_tasks()), not app.printer.is_ready())
 
         # Reset timeout in case of settings changed
-        self.print_view_timer.timeout = cfg.getfloat('PRINTER', 'printer_delay')
+        self.print_view_timer.timeout = cfg.print_view_delay()
         self.print_view_timer.start()
 
     @pibooth.hookimpl

@@ -32,7 +32,7 @@ from pibooth.view.pinpad import PinPad, GRANTED, CANCELLED
 from pibooth.view import theboex
 from pibooth.view.window import THEMES
 from pibooth.config import PiConfigParser, PiConfigMenu
-from pibooth.printer import PRINTER_TASKS_UPDATED, Printer
+from pibooth.printer import PRINTER_TASKS_UPDATED, Printer, print_test_sheet
 
 
 # Set the default pin factory to a mock factory if pibooth is not started a Raspberry Pi
@@ -142,7 +142,8 @@ class PiApplication(object):
 
         self.count = Counters(self._config.join_path("counters.json"),
                               taken=0, printed=0, forgotten=0,
-                              remaining_duplicates=self._config.getint('PRINTER', 'max_duplicates'))
+                              remaining_duplicates=self._config.getint('PRINTER', 'max_duplicates'),
+                              paper_left=self._config.getint('PRINTER', 'paper_capacity'))
 
         self.camera = self._pm.hook.pibooth_setup_camera(cfg=self._config)
 
@@ -475,34 +476,6 @@ class PiApplication(object):
         return 0
 
 
-def print_test_sheet(config, photo=''):
-    """Create a print test sheet from the photo (the last raw capture by
-    default) and send it to the printer. Return the path of the sheet.
-    """
-    from PIL import Image  # pylint: disable=import-outside-toplevel
-    from pibooth.layouts import tone  # pylint: disable=import-outside-toplevel
-    if not photo:
-        candidates = []
-        for savedir in config.gettuple('GENERAL', 'directory', 'path'):
-            for root, _, files in os.walk(osp.join(savedir, 'raw')):
-                candidates += [osp.join(root, name) for name in files if name.lower().endswith('.jpg')]
-        if not candidates:
-            raise SystemExit("No capture found: give the path of a photo (pibooth --print-test PHOTO)")
-        photo = max(candidates, key=osp.getmtime)
-    with Image.open(photo) as image:
-        sheet = tone.test_sheet(image)
-    filename = osp.join(osp.dirname(config.filename), 'print-test.jpg')
-    sheet.save(filename, 'JPEG', quality=95, dpi=(300, 300))
-    LOGGER.info("Print test sheet created from '%s': %s", photo, filename)
-    printer = Printer(config.get('PRINTER', 'printer_name'), -1, config.gettyped('PRINTER', 'printer_options'))
-    if printer.is_installed():
-        printer.print_file(filename)
-        LOGGER.info("Print test sheet sent to the printer '%s'", printer.name)
-    else:
-        LOGGER.warning("No printer: print the sheet yourself")
-    return filename
-
-
 def main():
     """Application entry point.
     """
@@ -594,7 +567,10 @@ def main():
         config.save(default=True)
         plugin_manager.hook.pibooth_reset(cfg=config, hard=True)
     elif options.print_test is not None:
-        print_test_sheet(config, options.print_test)
+        try:
+            print_test_sheet(config, photo=options.print_test)
+        except IOError as ex:
+            raise SystemExit(str(ex)) from ex
     else:
         LOGGER.info("Starting the photo booth application %s", GPIO_INFO)
         app = PiApplication(config, plugin_manager)

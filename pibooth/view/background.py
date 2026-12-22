@@ -772,3 +772,32 @@ class OopsBackground(Background):
 
     def __init__(self):
         Background.__init__(self, "oops")
+
+
+class SelfTestBackground(Background):
+
+    """Result of the self test at startup: 'all set' or the list of the
+    problems to fix.
+    """
+
+    def __init__(self, problems):
+        Background.__init__(self, "selftest_problems" if problems else "selftest_ok")
+        self.problems = list(problems)
+
+    def __str__(self):
+        return "{}({})".format(Background.__str__(self), "|".join(self.problems))
+
+    def resize_texts(self, rect=None, align='center'):
+        self._texts = []
+        title = self._text or self._name
+        if not self.problems:
+            self._write_text(title)
+            return
+        border = self._text_border
+        top = pygame.Rect(self._rect.left + border, self._rect.top + border,
+                          self._rect.width - 2 * border, self._rect.height // 5)
+        self._write_text(title, top)
+        line_h = min(self._rect.height // 8, (self._rect.height - top.bottom - border) // len(self.problems))
+        for i, problem in enumerate(self.problems):
+            line = pygame.Rect(top.left, top.bottom + border + i * line_h, top.width, line_h - border // 2)
+            self._write_text("• " + problem, line, 'center-left')
