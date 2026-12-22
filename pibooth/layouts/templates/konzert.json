@@ -1,0 +1,610 @@
+[
+ {
+  "name": "konzert-1",
+  "title": "Konzertplakat",
+  "style": "konzert",
+  "captures": 1,
+  "defaults": {
+   "event": "Sommerfest",
+   "accent": "#FF4B2B"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Live · nur eine Nacht",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.5,
+    "h": 0.02,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.11,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.55,
+    "y": 0.145,
+    "w": 0.4,
+    "h": 0.05,
+    "color": "{accent}",
+    "rotate": -4
+   },
+   {
+    "type": "text",
+    "text": "Tour {year}",
+    "x": 0.56,
+    "y": 0.15,
+    "w": 0.38,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "upper": true,
+    "rotate": -4
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.215,
+    "w": 0.9,
+    "h": 0.63,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.86,
+    "w": 0.9,
+    "h": 0.11,
+    "color": "#F3EBDD",
+    "radius": 0.012
+   },
+   {
+    "type": "circle",
+    "x": 0.035,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "circle",
+    "x": 0.935,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Einlass für eine Legende",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.58,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "Reihe 1 · Platz: überall · {dateline}",
+    "x": 0.08,
+    "y": 0.925,
+    "w": 0.58,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "dashes",
+    "x": 0.695,
+    "y": 0.87,
+    "w": 0.004,
+    "h": 0.09,
+    "color": "#111111"
+   },
+   {
+    "type": "barcode",
+    "x": 0.73,
+    "y": 0.88,
+    "w": 0.19,
+    "h": 0.07,
+    "color": "#111111",
+    "seed": 5
+   }
+  ]
+ },
+ {
+  "name": "konzert-2",
+  "title": "Konzertplakat",
+  "style": "konzert",
+  "captures": 2,
+  "defaults": {
+   "event": "Sommerfest",
+   "accent": "#FF4B2B"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Live · nur eine Nacht",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.5,
+    "h": 0.02,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.11,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.55,
+    "y": 0.145,
+    "w": 0.4,
+    "h": 0.05,
+    "color": "{accent}",
+    "rotate": -4
+   },
+   {
+    "type": "text",
+    "text": "Tour {year}",
+    "x": 0.56,
+    "y": 0.15,
+    "w": 0.38,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "upper": true,
+    "rotate": -4
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.215,
+    "w": 0.9,
+    "h": 0.309,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.05,
+    "y": 0.536,
+    "w": 0.9,
+    "h": 0.309,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.86,
+    "w": 0.9,
+    "h": 0.11,
+    "color": "#F3EBDD",
+    "radius": 0.012
+   },
+   {
+    "type": "circle",
+    "x": 0.035,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "circle",
+    "x": 0.935,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Einlass für eine Legende",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.58,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "Reihe 1 · Platz: überall · {dateline}",
+    "x": 0.08,
+    "y": 0.925,
+    "w": 0.58,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "dashes",
+    "x": 0.695,
+    "y": 0.87,
+    "w": 0.004,
+    "h": 0.09,
+    "color": "#111111"
+   },
+   {
+    "type": "barcode",
+    "x": 0.73,
+    "y": 0.88,
+    "w": 0.19,
+    "h": 0.07,
+    "color": "#111111",
+    "seed": 5
+   }
+  ]
+ },
+ {
+  "name": "konzert-3",
+  "title": "Konzertplakat",
+  "style": "konzert",
+  "captures": 3,
+  "defaults": {
+   "event": "Sommerfest",
+   "accent": "#FF4B2B"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Live · nur eine Nacht",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.5,
+    "h": 0.02,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.11,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.55,
+    "y": 0.145,
+    "w": 0.4,
+    "h": 0.05,
+    "color": "{accent}",
+    "rotate": -4
+   },
+   {
+    "type": "text",
+    "text": "Tour {year}",
+    "x": 0.56,
+    "y": 0.15,
+    "w": 0.38,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "upper": true,
+    "rotate": -4
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.215,
+    "w": 0.9,
+    "h": 0.20199999999999999,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.05,
+    "y": 0.429,
+    "w": 0.9,
+    "h": 0.20199999999999999,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.05,
+    "y": 0.643,
+    "w": 0.9,
+    "h": 0.20199999999999999,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.86,
+    "w": 0.9,
+    "h": 0.11,
+    "color": "#F3EBDD",
+    "radius": 0.012
+   },
+   {
+    "type": "circle",
+    "x": 0.035,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "circle",
+    "x": 0.935,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Einlass für eine Legende",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.58,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "Reihe 1 · Platz: überall · {dateline}",
+    "x": 0.08,
+    "y": 0.925,
+    "w": 0.58,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "dashes",
+    "x": 0.695,
+    "y": 0.87,
+    "w": 0.004,
+    "h": 0.09,
+    "color": "#111111"
+   },
+   {
+    "type": "barcode",
+    "x": 0.73,
+    "y": 0.88,
+    "w": 0.19,
+    "h": 0.07,
+    "color": "#111111",
+    "seed": 5
+   }
+  ]
+ },
+ {
+  "name": "konzert-4",
+  "title": "Konzertplakat",
+  "style": "konzert",
+  "captures": 4,
+  "defaults": {
+   "event": "Sommerfest",
+   "accent": "#FF4B2B"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Live · nur eine Nacht",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.5,
+    "h": 0.02,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.05,
+    "y": 0.05,
+    "w": 0.9,
+    "h": 0.11,
+    "font": "Anton-Regular",
+    "color": "#F3EBDD",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.55,
+    "y": 0.145,
+    "w": 0.4,
+    "h": 0.05,
+    "color": "{accent}",
+    "rotate": -4
+   },
+   {
+    "type": "text",
+    "text": "Tour {year}",
+    "x": 0.56,
+    "y": 0.15,
+    "w": 0.38,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "upper": true,
+    "rotate": -4
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.215,
+    "w": 0.9,
+    "h": 0.1485,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.05,
+    "y": 0.3755,
+    "w": 0.9,
+    "h": 0.1485,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.05,
+    "y": 0.536,
+    "w": 0.9,
+    "h": 0.1485,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.05,
+    "y": 0.6965,
+    "w": 0.9,
+    "h": 0.1485,
+    "effect": "duotone",
+    "tint": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.86,
+    "w": 0.9,
+    "h": 0.11,
+    "color": "#F3EBDD",
+    "radius": 0.012
+   },
+   {
+    "type": "circle",
+    "x": 0.035,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "circle",
+    "x": 0.935,
+    "y": 0.9,
+    "w": 0.03,
+    "h": 0.02,
+    "color": "#111111"
+   },
+   {
+    "type": "text",
+    "text": "Einlass für eine Legende",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.58,
+    "h": 0.04,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "Reihe 1 · Platz: überall · {dateline}",
+    "x": 0.08,
+    "y": 0.925,
+    "w": 0.58,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#111111",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "dashes",
+    "x": 0.695,
+    "y": 0.87,
+    "w": 0.004,
+    "h": 0.09,
+    "color": "#111111"
+   },
+   {
+    "type": "barcode",
+    "x": 0.73,
+    "y": 0.88,
+    "w": 0.19,
+    "h": 0.07,
+    "color": "#111111",
+    "seed": 5
+   }
+  ]
+ }
+]

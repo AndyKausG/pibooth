@@ -1,0 +1,460 @@
+[
+ {
+  "name": "firma-1",
+  "title": "Firmenevent",
+  "style": "firma",
+  "captures": 1,
+  "defaults": {
+   "accent": "#0A4D8C"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.32,
+    "h": 0.085,
+    "color": "#FFFFFF24",
+    "if": "logo_hint"
+   },
+   {
+    "type": "image",
+    "path": "{logo}",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.34,
+    "h": 0.095
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.45,
+    "y": 0.035,
+    "w": 0.5,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.45,
+    "y": 0.07,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.8999999999999999,
+    "h": 0.69,
+    "border": 0.0
+   },
+   {
+    "type": "text",
+    "text": "{claim}",
+    "x": 0.05,
+    "y": 0.85,
+    "w": 0.9,
+    "h": 0.065,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "if": "claim"
+   },
+   {
+    "type": "text",
+    "text": "{url}",
+    "x": 0.05,
+    "y": 0.925,
+    "w": 0.6,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "left",
+    "if": "url"
+   },
+   {
+    "type": "text",
+    "text": "Fotobox: theboex.de",
+    "x": 0.65,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.015,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right"
+   }
+  ]
+ },
+ {
+  "name": "firma-2",
+  "title": "Firmenevent",
+  "style": "firma",
+  "captures": 2,
+  "defaults": {
+   "accent": "#0A4D8C"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.32,
+    "h": 0.085,
+    "color": "#FFFFFF24",
+    "if": "logo_hint"
+   },
+   {
+    "type": "image",
+    "path": "{logo}",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.34,
+    "h": 0.095
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.45,
+    "y": 0.035,
+    "w": 0.5,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.45,
+    "y": 0.07,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.8999999999999999,
+    "h": 0.33499999999999996,
+    "border": 0.0
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.05,
+    "y": 0.495,
+    "w": 0.8999999999999999,
+    "h": 0.33499999999999996,
+    "border": 0.0
+   },
+   {
+    "type": "text",
+    "text": "{claim}",
+    "x": 0.05,
+    "y": 0.85,
+    "w": 0.9,
+    "h": 0.065,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "if": "claim"
+   },
+   {
+    "type": "text",
+    "text": "{url}",
+    "x": 0.05,
+    "y": 0.925,
+    "w": 0.6,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "left",
+    "if": "url"
+   },
+   {
+    "type": "text",
+    "text": "Fotobox: theboex.de",
+    "x": 0.65,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.015,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right"
+   }
+  ]
+ },
+ {
+  "name": "firma-3",
+  "title": "Firmenevent",
+  "style": "firma",
+  "captures": 3,
+  "defaults": {
+   "accent": "#0A4D8C"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.32,
+    "h": 0.085,
+    "color": "#FFFFFF24",
+    "if": "logo_hint"
+   },
+   {
+    "type": "image",
+    "path": "{logo}",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.34,
+    "h": 0.095
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.45,
+    "y": 0.035,
+    "w": 0.5,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.45,
+    "y": 0.07,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.8999999999999999,
+    "h": 0.40019999999999994,
+    "border": 0.0
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.05,
+    "y": 0.5602,
+    "w": 0.43999999999999995,
+    "h": 0.26979999999999993,
+    "border": 0.0
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.5099999999999999,
+    "y": 0.5602,
+    "w": 0.43999999999999995,
+    "h": 0.26979999999999993,
+    "border": 0.0
+   },
+   {
+    "type": "text",
+    "text": "{claim}",
+    "x": 0.05,
+    "y": 0.85,
+    "w": 0.9,
+    "h": 0.065,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "if": "claim"
+   },
+   {
+    "type": "text",
+    "text": "{url}",
+    "x": 0.05,
+    "y": 0.925,
+    "w": 0.6,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "left",
+    "if": "url"
+   },
+   {
+    "type": "text",
+    "text": "Fotobox: theboex.de",
+    "x": 0.65,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.015,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right"
+   }
+  ]
+ },
+ {
+  "name": "firma-4",
+  "title": "Firmenevent",
+  "style": "firma",
+  "captures": 4,
+  "defaults": {
+   "accent": "#0A4D8C"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.32,
+    "h": 0.085,
+    "color": "#FFFFFF24",
+    "if": "logo_hint"
+   },
+   {
+    "type": "image",
+    "path": "{logo}",
+    "x": 0.05,
+    "y": 0.025,
+    "w": 0.34,
+    "h": 0.095
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.45,
+    "y": 0.035,
+    "w": 0.5,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.45,
+    "y": 0.07,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.43999999999999995,
+    "h": 0.33499999999999996,
+    "border": 0.0
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.5099999999999999,
+    "y": 0.14,
+    "w": 0.43999999999999995,
+    "h": 0.33499999999999996,
+    "border": 0.0
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.05,
+    "y": 0.495,
+    "w": 0.43999999999999995,
+    "h": 0.33499999999999996,
+    "border": 0.0
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.5099999999999999,
+    "y": 0.495,
+    "w": 0.43999999999999995,
+    "h": 0.33499999999999996,
+    "border": 0.0
+   },
+   {
+    "type": "text",
+    "text": "{claim}",
+    "x": 0.05,
+    "y": 0.85,
+    "w": 0.9,
+    "h": 0.065,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "if": "claim"
+   },
+   {
+    "type": "text",
+    "text": "{url}",
+    "x": 0.05,
+    "y": 0.925,
+    "w": 0.6,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "left",
+    "if": "url"
+   },
+   {
+    "type": "text",
+    "text": "Fotobox: theboex.de",
+    "x": 0.65,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.015,
+    "font": "Anton-Regular",
+    "color": "#E6EEF6",
+    "align": "right"
+   }
+  ]
+ }
+]

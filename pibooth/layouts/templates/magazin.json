@@ -1,0 +1,1008 @@
+[
+ {
+  "name": "magazin-1",
+  "title": "Magazin-Cover",
+  "style": "magazin",
+  "captures": 1,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#E8336D"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#222222"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.32,
+    "top": "#0000008C",
+    "bottom": "#00000000"
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0.66,
+    "w": 1,
+    "h": 0.34,
+    "top": "#00000000",
+    "bottom": "#000000A6"
+   },
+   {
+    "type": "text",
+    "text": "JA!",
+    "x": 0.03,
+    "y": 0.005,
+    "w": 0.6,
+    "h": 0.2,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Sonderausgabe · {dateline} · Preis: unbezahlbar",
+    "x": 0.05,
+    "y": 0.205,
+    "w": 0.7,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.72,
+    "y": 0.05,
+    "w": 0.23,
+    "h": 0.075,
+    "color": "{accent}",
+    "rotate": 6
+   },
+   {
+    "type": "text",
+    "text": "Nur heute:\nLiebe gratis",
+    "x": 0.73,
+    "y": 0.057,
+    "w": 0.21,
+    "h": 0.06,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "upper": true,
+    "rotate": 6
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.36,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "EXKLUSIV",
+    "x": 0.055,
+    "y": 0.362,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.386,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Der Kuss, über den alle reden",
+    "x": 0.06,
+    "y": 0.391,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.44,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "STYLE",
+    "x": 0.055,
+    "y": 0.442,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.466,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die besten Tanzmoves",
+    "x": 0.06,
+    "y": 0.471,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.52,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "INTERVIEW",
+    "x": 0.055,
+    "y": 0.522,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.546,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die Trauzeugen packen aus",
+    "x": 0.06,
+    "y": 0.551,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.87,
+    "w": 0.6,
+    "h": 0.08,
+    "font": "BodoniModa-MediumItalic",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.8,
+    "y": 0.89,
+    "w": 0.15,
+    "h": 0.075,
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "barcode",
+    "x": 0.815,
+    "y": 0.9,
+    "w": 0.12,
+    "h": 0.045,
+    "color": "#111111",
+    "seed": 7
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "x": 0.815,
+    "y": 0.948,
+    "w": 0.12,
+    "h": 0.012,
+    "font": "Anton-Regular",
+    "color": "#111111"
+   }
+  ]
+ },
+ {
+  "name": "magazin-2",
+  "title": "Magazin-Cover",
+  "style": "magazin",
+  "captures": 2,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#E8336D"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#222222"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.32,
+    "top": "#0000008C",
+    "bottom": "#00000000"
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0.66,
+    "w": 1,
+    "h": 0.34,
+    "top": "#00000000",
+    "bottom": "#000000A6"
+   },
+   {
+    "type": "text",
+    "text": "JA!",
+    "x": 0.03,
+    "y": 0.005,
+    "w": 0.6,
+    "h": 0.2,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Sonderausgabe · {dateline} · Preis: unbezahlbar",
+    "x": 0.05,
+    "y": 0.205,
+    "w": 0.7,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.72,
+    "y": 0.05,
+    "w": 0.23,
+    "h": 0.075,
+    "color": "{accent}",
+    "rotate": 6
+   },
+   {
+    "type": "text",
+    "text": "Nur heute:\nLiebe gratis",
+    "x": 0.73,
+    "y": 0.057,
+    "w": 0.21,
+    "h": 0.06,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "upper": true,
+    "rotate": 6
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.36,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "EXKLUSIV",
+    "x": 0.055,
+    "y": 0.362,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.386,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Der Kuss, über den alle reden",
+    "x": 0.06,
+    "y": 0.391,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.44,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "STYLE",
+    "x": 0.055,
+    "y": 0.442,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.466,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die besten Tanzmoves",
+    "x": 0.06,
+    "y": 0.471,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.52,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "INTERVIEW",
+    "x": 0.055,
+    "y": 0.522,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.546,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die Trauzeugen packen aus",
+    "x": 0.06,
+    "y": 0.551,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.7,
+    "y": 0.62,
+    "w": 0.25,
+    "h": 0.15,
+    "border": 0.01,
+    "rotate": -3,
+    "shadow": true
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.87,
+    "w": 0.6,
+    "h": 0.08,
+    "font": "BodoniModa-MediumItalic",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.8,
+    "y": 0.89,
+    "w": 0.15,
+    "h": 0.075,
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "barcode",
+    "x": 0.815,
+    "y": 0.9,
+    "w": 0.12,
+    "h": 0.045,
+    "color": "#111111",
+    "seed": 7
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "x": 0.815,
+    "y": 0.948,
+    "w": 0.12,
+    "h": 0.012,
+    "font": "Anton-Regular",
+    "color": "#111111"
+   }
+  ]
+ },
+ {
+  "name": "magazin-3",
+  "title": "Magazin-Cover",
+  "style": "magazin",
+  "captures": 3,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#E8336D"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#222222"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.32,
+    "top": "#0000008C",
+    "bottom": "#00000000"
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0.66,
+    "w": 1,
+    "h": 0.34,
+    "top": "#00000000",
+    "bottom": "#000000A6"
+   },
+   {
+    "type": "text",
+    "text": "JA!",
+    "x": 0.03,
+    "y": 0.005,
+    "w": 0.6,
+    "h": 0.2,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Sonderausgabe · {dateline} · Preis: unbezahlbar",
+    "x": 0.05,
+    "y": 0.205,
+    "w": 0.7,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.72,
+    "y": 0.05,
+    "w": 0.23,
+    "h": 0.075,
+    "color": "{accent}",
+    "rotate": 6
+   },
+   {
+    "type": "text",
+    "text": "Nur heute:\nLiebe gratis",
+    "x": 0.73,
+    "y": 0.057,
+    "w": 0.21,
+    "h": 0.06,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "upper": true,
+    "rotate": 6
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.36,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "EXKLUSIV",
+    "x": 0.055,
+    "y": 0.362,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.386,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Der Kuss, über den alle reden",
+    "x": 0.06,
+    "y": 0.391,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.44,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "STYLE",
+    "x": 0.055,
+    "y": 0.442,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.466,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die besten Tanzmoves",
+    "x": 0.06,
+    "y": 0.471,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.52,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "INTERVIEW",
+    "x": 0.055,
+    "y": 0.522,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.546,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die Trauzeugen packen aus",
+    "x": 0.06,
+    "y": 0.551,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.7,
+    "y": 0.47,
+    "w": 0.25,
+    "h": 0.15,
+    "border": 0.01,
+    "rotate": -3,
+    "shadow": true
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.7,
+    "y": 0.67,
+    "w": 0.25,
+    "h": 0.15,
+    "border": 0.01,
+    "rotate": 4,
+    "shadow": true
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.87,
+    "w": 0.6,
+    "h": 0.08,
+    "font": "BodoniModa-MediumItalic",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.8,
+    "y": 0.89,
+    "w": 0.15,
+    "h": 0.075,
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "barcode",
+    "x": 0.815,
+    "y": 0.9,
+    "w": 0.12,
+    "h": 0.045,
+    "color": "#111111",
+    "seed": 7
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "x": 0.815,
+    "y": 0.948,
+    "w": 0.12,
+    "h": 0.012,
+    "font": "Anton-Regular",
+    "color": "#111111"
+   }
+  ]
+ },
+ {
+  "name": "magazin-4",
+  "title": "Magazin-Cover",
+  "style": "magazin",
+  "captures": 4,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#E8336D"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#222222"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.32,
+    "top": "#0000008C",
+    "bottom": "#00000000"
+   },
+   {
+    "type": "gradient",
+    "x": 0,
+    "y": 0.66,
+    "w": 1,
+    "h": 0.34,
+    "top": "#00000000",
+    "bottom": "#000000A6"
+   },
+   {
+    "type": "text",
+    "text": "JA!",
+    "x": 0.03,
+    "y": 0.005,
+    "w": 0.6,
+    "h": 0.2,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "Sonderausgabe · {dateline} · Preis: unbezahlbar",
+    "x": 0.05,
+    "y": 0.205,
+    "w": 0.7,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "rect",
+    "x": 0.72,
+    "y": 0.05,
+    "w": 0.23,
+    "h": 0.075,
+    "color": "{accent}",
+    "rotate": 6
+   },
+   {
+    "type": "text",
+    "text": "Nur heute:\nLiebe gratis",
+    "x": 0.73,
+    "y": 0.057,
+    "w": 0.21,
+    "h": 0.06,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "upper": true,
+    "rotate": 6
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.36,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "EXKLUSIV",
+    "x": 0.055,
+    "y": 0.362,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.386,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Der Kuss, über den alle reden",
+    "x": 0.06,
+    "y": 0.391,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.44,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "STYLE",
+    "x": 0.055,
+    "y": 0.442,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.466,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die besten Tanzmoves",
+    "x": 0.06,
+    "y": 0.471,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.52,
+    "w": 0.17,
+    "h": 0.022,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "INTERVIEW",
+    "x": 0.055,
+    "y": 0.522,
+    "w": 0.16,
+    "h": 0.018,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0.05,
+    "y": 0.546,
+    "w": 0.6,
+    "h": 0.04,
+    "color": "#000000B3"
+   },
+   {
+    "type": "text",
+    "text": "Die Trauzeugen packen aus",
+    "x": 0.06,
+    "y": 0.551,
+    "w": 0.56,
+    "h": 0.03,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.7,
+    "y": 0.37,
+    "w": 0.25,
+    "h": 0.15,
+    "border": 0.01,
+    "rotate": -3,
+    "shadow": true
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.7,
+    "y": 0.54,
+    "w": 0.25,
+    "h": 0.15,
+    "border": 0.01,
+    "rotate": 4,
+    "shadow": true
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.7,
+    "y": 0.71,
+    "w": 0.25,
+    "h": 0.15,
+    "border": 0.01,
+    "rotate": -2,
+    "shadow": true
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.87,
+    "w": 0.6,
+    "h": 0.08,
+    "font": "BodoniModa-MediumItalic",
+    "color": "#FFFFFF",
+    "align": "left"
+   },
+   {
+    "type": "rect",
+    "x": 0.8,
+    "y": 0.89,
+    "w": 0.15,
+    "h": 0.075,
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "barcode",
+    "x": 0.815,
+    "y": 0.9,
+    "w": 0.12,
+    "h": 0.045,
+    "color": "#111111",
+    "seed": 7
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "x": 0.815,
+    "y": 0.948,
+    "w": 0.12,
+    "h": 0.012,
+    "font": "Anton-Regular",
+    "color": "#111111"
+   }
+  ]
+ }
+]

@@ -18,8 +18,10 @@ def photos():
 
 
 def test_embedded_templates(templates):
-    assert {'hochzeit', 'geburtstag', 'party'} <= set(layouts.get_styles(templates))
-    for style in ('hochzeit', 'geburtstag', 'party'):
+    styles = ('hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', 'weihnachten', 'party', 'magazin',
+              'konzert', 'firma')
+    assert set(styles) <= set(layouts.get_styles(templates))
+    for style in styles:
         assert sorted(t.captures for t in templates if t.style == style) == [1, 2, 3, 4]
 
 
@@ -92,3 +94,19 @@ def test_save(tmpdir, templates, photos):
     layouts.save(layouts.render(templates[0], photos, dpi=100), filename)
     with Image.open(filename) as image:
         assert image.info['dpi'] == (300, 300)
+
+
+def test_year_and_logo(tmpdir, photos):
+    logo = str(tmpdir.join('logo.png'))
+    Image.new('RGBA', (40, 20), (0, 0, 255, 255)).save(logo)
+    template = _template(tmpdir, [
+        {'type': 'background', 'color': '#FFFFFF'},
+        {'type': 'photo', 'index': 0, 'x': 0.5, 'y': 0.5, 'w': 0.5, 'h': 0.5, 'effect': 'duotone', 'tint': '#FF0000'},
+        {'type': 'image', 'path': '{logo}', 'x': 0, 'y': 0, 'w': 0.4, 'h': 0.2},
+    ])
+    renderer = layouts.Renderer(template, photos, {'date': '24.05.2027', 'logo': logo}, dpi=50)
+    assert renderer.variables['year'] == '2027'
+    image = renderer.render()
+    assert image.getpixel((int(image.width * 0.2), int(image.height * 0.1))) == (0, 0, 255)
+    # Missing logo file: nothing drawn, no error
+    layouts.render(template, photos, {'logo': str(tmpdir.join('missing.png'))}, dpi=50)

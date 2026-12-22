@@ -25,6 +25,7 @@ variable is given.
 
 import io
 import os
+import re
 import json
 import math
 import random
@@ -165,6 +166,9 @@ class Renderer(object):
         self.photos = photos
         self.variables = dict(template.defaults)
         self.variables.update({k: v for k, v in (variables or {}).items() if v not in (None, '')})
+        match = re.search(r'\d{4}', str(self.variables.get('date', '')))
+        if 'year' not in self.variables and match:
+            self.variables['year'] = match.group(0)
         if 'dateline' not in self.variables:
             self.variables['dateline'] = ' · '.join(str(self.variables[key]) for key in ('date', 'place')
                                                     if self.variables.get(key))
@@ -231,7 +235,69 @@ class Renderer(object):
     def draw_circle(self, page, element):
         x, y, w, h = self.box(element)
         tile = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(tile).ellipse((0, 0, w - 1, h - 1), fill=self.color(element['color']))
+        outline = self.color(element['outline']) if element.get('outline') else None
+        width = int(element.get('outline_width', 0.01) * self.width) if outline else 0
+        ImageDraw.Draw(tile).ellipse((0, 0, w - 1, h - 1), fill=self.color(element['color']),
+                                     outline=outline, width=width)
+        self.paste(page, tile, (x + w / 2, y + h / 2), element.get('rotate', 0))
+
+    def draw_line(self, page, element):
+        width = max(1, int(element.get('width', 0.003) * self.width))
+        points = [(element['x1'] * self.width, element['y1'] * self.height),
+                  (element['x2'] * self.width, element['y2'] * self.height)]
+        ImageDraw.Draw(page).line(points, fill=self.color(element['color']), width=width)
+
+    def draw_dashes(self, page, element):
+        """Dashed line (vertical when the box is higher than wide).
+        """
+        x, y, w, h = self.box(element)
+        draw = ImageDraw.Draw(page)
+        fill = self.color(element['color'])
+        dash = max(2, int(element.get('dash', 0.012) * self.width))
+        if h > w:
+            for top in range(y, y + h, dash * 2):
+                draw.rectangle((x, top, x + w, min(top + dash, y + h)), fill=fill)
+        else:
+            for left in range(x, x + w, dash * 2):
+                draw.rectangle((left, y, min(left + dash, x + w), y + h), fill=fill)
+
+    def draw_gradient(self, page, element):
+        """Vertical gradient (from the top color to the bottom one).
+        """
+        x, y, w, h = self.box(element)
+        top, bottom = self.color(element['top']), self.color(element['bottom'])
+        top, bottom = top + (255,) * (4 - len(top)), bottom + (255,) * (4 - len(bottom))
+        tile = Image.new('RGBA', (max(1, w), max(1, h)))
+        draw = ImageDraw.Draw(tile)
+        for row in range(h):
+            ratio = row / max(1, h - 1)
+            draw.line((0, row, w, row), fill=tuple(int(a + (b - a) * ratio) for a, b in zip(top, bottom)))
+        page.alpha_composite(tile, (x, y))
+
+    def draw_barcode(self, page, element):
+        x, y, w, h = self.box(element)
+        rnd = random.Random(element.get('seed', 3))
+        draw = ImageDraw.Draw(page)
+        fill = self.color(element['color'])
+        unit = max(1, w // 60)
+        left = x
+        while left < x + w - 3 * unit:
+            bar = unit * rnd.choice((1, 1, 2, 3))
+            draw.rectangle((left, y, left + bar - 1, y + h), fill=fill)
+            left += bar + unit * rnd.choice((1, 1, 2))
+
+    def draw_image(self, page, element):
+        """Picture file (a logo) given by a variable, fitted in the box.
+        """
+        path = self.text(element['path'])
+        if not path or not osp.isfile(path):
+            return
+        x, y, w, h = self.box(element)
+        with Image.open(path) as image:
+            image = image.convert('RGBA')
+            image.thumbnail((w, h), Image.Resampling.LANCZOS)
+            tile = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+            tile.alpha_composite(image, ((w - image.width) // 2, (h - image.height) // 2))
         self.paste(page, tile, (x + w / 2, y + h / 2), element.get('rotate', 0))
 
     def draw_starburst(self, page, element):
@@ -280,8 +346,17 @@ class Renderer(object):
                              method=Image.Resampling.LANCZOS)
         if element.get('effect') == 'grayscale':
             photo = ImageOps.grayscale(photo).convert('RGB')
+        elif element.get('effect') == 'duotone':
+            gray = ImageOps.autocontrast(ImageOps.grayscale(photo), cutoff=1)
+            photo = ImageOps.colorize(gray, self.color(element.get('dark', '#111111'))[:3],
+                                      self.color(element.get('tint', '{accent}'))[:3])
         tile = Image.new('RGBA', (w, h), self.color(element.get('border_color', '#FFFFFF')))
         tile.paste(photo, (border, border))
+        radius = int(element.get('radius', 0) * self.width)
+        if radius:
+            mask = Image.new('L', (w, h), 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=255)
+            tile.putalpha(mask)
         self.paste(page, tile, (x + w / 2, y + h / 2), element.get('rotate', 0), element.get('shadow', False))
 
     def draw_text(self, page, element):

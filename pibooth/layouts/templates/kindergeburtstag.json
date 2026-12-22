@@ -1,0 +1,636 @@
+[
+ {
+  "name": "kindergeburtstag-1",
+  "title": "Kindergeburtstag",
+  "style": "kindergeburtstag",
+  "captures": 1,
+  "defaults": {
+   "names": "Mia",
+   "accent": "#BFE3FF"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "circle",
+    "x": -0.05,
+    "y": 0.17,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.02,
+    "y": 0.145,
+    "w": 0.13,
+    "h": 0.085,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.78,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "line",
+    "x1": 0.815,
+    "y1": 0.095,
+    "x2": 0.8,
+    "y2": 0.19,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.775,
+    "y": 0.02,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FF5A5F"
+   },
+   {
+    "type": "line",
+    "x1": 0.9,
+    "y1": 0.12,
+    "x2": 0.87,
+    "y2": 0.21,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.86,
+    "y": 0.045,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FFC93C"
+   },
+   {
+    "type": "circle",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#FFC93C",
+    "outline": "#FFFFFF",
+    "outline_width": 0.012,
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{age}",
+    "x": 0.08,
+    "y": 0.05,
+    "w": 0.2,
+    "h": 0.13,
+    "font": "Fredoka-SemiBold",
+    "color": "#FF5A5F",
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.35,
+    "y": 0.045,
+    "w": 0.42,
+    "h": 0.07,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "wird {age}!",
+    "x": 0.35,
+    "y": 0.115,
+    "w": 0.4,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left",
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "Danke fürs Mitfeiern!",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.22,
+    "w": 0.8799999999999999,
+    "h": 0.68,
+    "border": 0.018,
+    "border_color": "#FF5A5F",
+    "radius": 0.045
+   }
+  ]
+ },
+ {
+  "name": "kindergeburtstag-2",
+  "title": "Kindergeburtstag",
+  "style": "kindergeburtstag",
+  "captures": 2,
+  "defaults": {
+   "names": "Mia",
+   "accent": "#BFE3FF"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "circle",
+    "x": -0.05,
+    "y": 0.17,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.02,
+    "y": 0.145,
+    "w": 0.13,
+    "h": 0.085,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.78,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "line",
+    "x1": 0.815,
+    "y1": 0.095,
+    "x2": 0.8,
+    "y2": 0.19,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.775,
+    "y": 0.02,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FF5A5F"
+   },
+   {
+    "type": "line",
+    "x1": 0.9,
+    "y1": 0.12,
+    "x2": 0.87,
+    "y2": 0.21,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.86,
+    "y": 0.045,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FFC93C"
+   },
+   {
+    "type": "circle",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#FFC93C",
+    "outline": "#FFFFFF",
+    "outline_width": 0.012,
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{age}",
+    "x": 0.08,
+    "y": 0.05,
+    "w": 0.2,
+    "h": 0.13,
+    "font": "Fredoka-SemiBold",
+    "color": "#FF5A5F",
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.35,
+    "y": 0.045,
+    "w": 0.42,
+    "h": 0.07,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "wird {age}!",
+    "x": 0.35,
+    "y": 0.115,
+    "w": 0.4,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left",
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "Danke fürs Mitfeiern!",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.22,
+    "w": 0.8799999999999999,
+    "h": 0.3275,
+    "border": 0.018,
+    "border_color": "#FF5A5F",
+    "radius": 0.045
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.06,
+    "y": 0.5725,
+    "w": 0.8799999999999999,
+    "h": 0.3275,
+    "border": 0.018,
+    "border_color": "#FFC93C",
+    "radius": 0.045
+   }
+  ]
+ },
+ {
+  "name": "kindergeburtstag-3",
+  "title": "Kindergeburtstag",
+  "style": "kindergeburtstag",
+  "captures": 3,
+  "defaults": {
+   "names": "Mia",
+   "accent": "#BFE3FF"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "circle",
+    "x": -0.05,
+    "y": 0.17,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.02,
+    "y": 0.145,
+    "w": 0.13,
+    "h": 0.085,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.78,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "line",
+    "x1": 0.815,
+    "y1": 0.095,
+    "x2": 0.8,
+    "y2": 0.19,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.775,
+    "y": 0.02,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FF5A5F"
+   },
+   {
+    "type": "line",
+    "x1": 0.9,
+    "y1": 0.12,
+    "x2": 0.87,
+    "y2": 0.21,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.86,
+    "y": 0.045,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FFC93C"
+   },
+   {
+    "type": "circle",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#FFC93C",
+    "outline": "#FFFFFF",
+    "outline_width": 0.012,
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{age}",
+    "x": 0.08,
+    "y": 0.05,
+    "w": 0.2,
+    "h": 0.13,
+    "font": "Fredoka-SemiBold",
+    "color": "#FF5A5F",
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.35,
+    "y": 0.045,
+    "w": 0.42,
+    "h": 0.07,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "wird {age}!",
+    "x": 0.35,
+    "y": 0.115,
+    "w": 0.4,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left",
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "Danke fürs Mitfeiern!",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.22,
+    "w": 0.8799999999999999,
+    "h": 0.39440000000000003,
+    "border": 0.018,
+    "border_color": "#FF5A5F",
+    "radius": 0.045
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.06,
+    "y": 0.6394000000000001,
+    "w": 0.42749999999999994,
+    "h": 0.2606,
+    "border": 0.018,
+    "border_color": "#FFC93C",
+    "radius": 0.045
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.5125,
+    "y": 0.6394000000000001,
+    "w": 0.42749999999999994,
+    "h": 0.2606,
+    "border": 0.018,
+    "border_color": "#3DBE8B",
+    "radius": 0.045
+   }
+  ]
+ },
+ {
+  "name": "kindergeburtstag-4",
+  "title": "Kindergeburtstag",
+  "style": "kindergeburtstag",
+  "captures": 4,
+  "defaults": {
+   "names": "Mia",
+   "accent": "#BFE3FF"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "circle",
+    "x": -0.05,
+    "y": 0.17,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.02,
+    "y": 0.145,
+    "w": 0.13,
+    "h": 0.085,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "circle",
+    "x": 0.78,
+    "y": 0.93,
+    "w": 0.3,
+    "h": 0.07,
+    "color": "#FFFFFFD9"
+   },
+   {
+    "type": "line",
+    "x1": 0.815,
+    "y1": 0.095,
+    "x2": 0.8,
+    "y2": 0.19,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.775,
+    "y": 0.02,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FF5A5F"
+   },
+   {
+    "type": "line",
+    "x1": 0.9,
+    "y1": 0.12,
+    "x2": 0.87,
+    "y2": 0.21,
+    "color": "#1F2A4466",
+    "width": 0.003
+   },
+   {
+    "type": "circle",
+    "x": 0.86,
+    "y": 0.045,
+    "w": 0.08,
+    "h": 0.075,
+    "color": "#FFC93C"
+   },
+   {
+    "type": "circle",
+    "x": 0.05,
+    "y": 0.03,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#FFC93C",
+    "outline": "#FFFFFF",
+    "outline_width": 0.012,
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{age}",
+    "x": 0.08,
+    "y": 0.05,
+    "w": 0.2,
+    "h": 0.13,
+    "font": "Fredoka-SemiBold",
+    "color": "#FF5A5F",
+    "rotate": -8,
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.35,
+    "y": 0.045,
+    "w": 0.42,
+    "h": 0.07,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left"
+   },
+   {
+    "type": "text",
+    "text": "wird {age}!",
+    "x": 0.35,
+    "y": 0.115,
+    "w": 0.4,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44",
+    "align": "left",
+    "if": "age"
+   },
+   {
+    "type": "text",
+    "text": "Danke fürs Mitfeiern!",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.045,
+    "font": "Fredoka-SemiBold",
+    "color": "#1F2A44"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.22,
+    "w": 0.42749999999999994,
+    "h": 0.3275,
+    "border": 0.018,
+    "border_color": "#FF5A5F",
+    "radius": 0.045
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.5125,
+    "y": 0.22,
+    "w": 0.42749999999999994,
+    "h": 0.3275,
+    "border": 0.018,
+    "border_color": "#FFC93C",
+    "radius": 0.045
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.06,
+    "y": 0.5725,
+    "w": 0.42749999999999994,
+    "h": 0.3275,
+    "border": 0.018,
+    "border_color": "#3DBE8B",
+    "radius": 0.045
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.5125,
+    "y": 0.5725,
+    "w": 0.42749999999999994,
+    "h": 0.3275,
+    "border": 0.018,
+    "border_color": "#7A6CF0",
+    "radius": 0.045
+   }
+  ]
+ }
+]

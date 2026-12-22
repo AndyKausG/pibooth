@@ -1,0 +1,490 @@
+[
+ {
+  "name": "weihnachten-1",
+  "title": "Weihnachtsfeier",
+  "style": "weihnachten",
+  "captures": 1,
+  "defaults": {
+   "accent": "#1E3B2F"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "confetti",
+    "count": 45,
+    "seed": 4,
+    "colors": [
+     "#FFFFFFCC",
+     "#FFFFFF99"
+    ],
+    "size": 0.012
+   },
+   {
+    "type": "starburst",
+    "x": 0.455,
+    "y": 0.025,
+    "w": 0.09,
+    "h": 0.06,
+    "points": 5,
+    "ratio": 0.45,
+    "color": "#D9B45B",
+    "rotate": -18
+   },
+   {
+    "type": "text",
+    "text": "Weihnachtsfeier {year}",
+    "x": 0.08,
+    "y": 0.09,
+    "w": 0.84,
+    "h": 0.065,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.4,
+    "y": 0.165,
+    "w": 0.2,
+    "h": 0.0015,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.1,
+    "y": 0.87,
+    "w": 0.8,
+    "h": 0.038,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#F7F1E3",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.024,
+    "font": "Anton-Regular",
+    "color": "#E8DFC8",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "rect",
+    "x": 0.054,
+    "y": 0.1862,
+    "w": 0.8919999999999999,
+    "h": 0.6677,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.19,
+    "w": 0.8799999999999999,
+    "h": 0.66,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   }
+  ]
+ },
+ {
+  "name": "weihnachten-2",
+  "title": "Weihnachtsfeier",
+  "style": "weihnachten",
+  "captures": 2,
+  "defaults": {
+   "accent": "#1E3B2F"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "confetti",
+    "count": 45,
+    "seed": 4,
+    "colors": [
+     "#FFFFFFCC",
+     "#FFFFFF99"
+    ],
+    "size": 0.012
+   },
+   {
+    "type": "starburst",
+    "x": 0.455,
+    "y": 0.025,
+    "w": 0.09,
+    "h": 0.06,
+    "points": 5,
+    "ratio": 0.45,
+    "color": "#D9B45B",
+    "rotate": -18
+   },
+   {
+    "type": "text",
+    "text": "Weihnachtsfeier {year}",
+    "x": 0.08,
+    "y": 0.09,
+    "w": 0.84,
+    "h": 0.065,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.4,
+    "y": 0.165,
+    "w": 0.2,
+    "h": 0.0015,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.1,
+    "y": 0.87,
+    "w": 0.8,
+    "h": 0.038,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#F7F1E3",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.024,
+    "font": "Anton-Regular",
+    "color": "#E8DFC8",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "rect",
+    "x": 0.054,
+    "y": 0.1862,
+    "w": 0.8919999999999999,
+    "h": 0.3257,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.19,
+    "w": 0.8799999999999999,
+    "h": 0.318,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.054,
+    "y": 0.5281,
+    "w": 0.8919999999999999,
+    "h": 0.3257,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.06,
+    "y": 0.532,
+    "w": 0.8799999999999999,
+    "h": 0.318,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   }
+  ]
+ },
+ {
+  "name": "weihnachten-3",
+  "title": "Weihnachtsfeier",
+  "style": "weihnachten",
+  "captures": 3,
+  "defaults": {
+   "accent": "#1E3B2F"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "confetti",
+    "count": 45,
+    "seed": 4,
+    "colors": [
+     "#FFFFFFCC",
+     "#FFFFFF99"
+    ],
+    "size": 0.012
+   },
+   {
+    "type": "starburst",
+    "x": 0.455,
+    "y": 0.025,
+    "w": 0.09,
+    "h": 0.06,
+    "points": 5,
+    "ratio": 0.45,
+    "color": "#D9B45B",
+    "rotate": -18
+   },
+   {
+    "type": "text",
+    "text": "Weihnachtsfeier {year}",
+    "x": 0.08,
+    "y": 0.09,
+    "w": 0.84,
+    "h": 0.065,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.4,
+    "y": 0.165,
+    "w": 0.2,
+    "h": 0.0015,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.1,
+    "y": 0.87,
+    "w": 0.8,
+    "h": 0.038,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#F7F1E3",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.024,
+    "font": "Anton-Regular",
+    "color": "#E8DFC8",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "rect",
+    "x": 0.054,
+    "y": 0.1862,
+    "w": 0.8919999999999999,
+    "h": 0.3905,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.19,
+    "w": 0.8799999999999999,
+    "h": 0.3828,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.054,
+    "y": 0.5929,
+    "w": 0.43949999999999995,
+    "h": 0.2609,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.06,
+    "y": 0.5967,
+    "w": 0.42749999999999994,
+    "h": 0.2533,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.5065,
+    "y": 0.5929,
+    "w": 0.43949999999999995,
+    "h": 0.2609,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.5125,
+    "y": 0.5967,
+    "w": 0.42749999999999994,
+    "h": 0.2533,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   }
+  ]
+ },
+ {
+  "name": "weihnachten-4",
+  "title": "Weihnachtsfeier",
+  "style": "weihnachten",
+  "captures": 4,
+  "defaults": {
+   "accent": "#1E3B2F"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "confetti",
+    "count": 45,
+    "seed": 4,
+    "colors": [
+     "#FFFFFFCC",
+     "#FFFFFF99"
+    ],
+    "size": 0.012
+   },
+   {
+    "type": "starburst",
+    "x": 0.455,
+    "y": 0.025,
+    "w": 0.09,
+    "h": 0.06,
+    "points": 5,
+    "ratio": 0.45,
+    "color": "#D9B45B",
+    "rotate": -18
+   },
+   {
+    "type": "text",
+    "text": "Weihnachtsfeier {year}",
+    "x": 0.08,
+    "y": 0.09,
+    "w": 0.84,
+    "h": 0.065,
+    "font": "BodoniModa-ExtraBold",
+    "color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.4,
+    "y": 0.165,
+    "w": 0.2,
+    "h": 0.0015,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "x": 0.1,
+    "y": 0.87,
+    "w": 0.8,
+    "h": 0.038,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#F7F1E3",
+    "if": "event"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.925,
+    "w": 0.7,
+    "h": 0.024,
+    "font": "Anton-Regular",
+    "color": "#E8DFC8",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "rect",
+    "x": 0.054,
+    "y": 0.1862,
+    "w": 0.43949999999999995,
+    "h": 0.3257,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.06,
+    "y": 0.19,
+    "w": 0.42749999999999994,
+    "h": 0.318,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.5065,
+    "y": 0.1862,
+    "w": 0.43949999999999995,
+    "h": 0.3257,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.5125,
+    "y": 0.19,
+    "w": 0.42749999999999994,
+    "h": 0.318,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.054,
+    "y": 0.5281,
+    "w": 0.43949999999999995,
+    "h": 0.3257,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.06,
+    "y": 0.532,
+    "w": 0.42749999999999994,
+    "h": 0.318,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   },
+   {
+    "type": "rect",
+    "x": 0.5065,
+    "y": 0.5281,
+    "w": 0.43949999999999995,
+    "h": 0.3257,
+    "color": "#D9B45B"
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.5125,
+    "y": 0.532,
+    "w": 0.42749999999999994,
+    "h": 0.318,
+    "border": 0.012,
+    "border_color": "#F7F1E3"
+   }
+  ]
+ }
+]

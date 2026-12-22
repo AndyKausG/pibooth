@@ -1,0 +1,466 @@
+[
+ {
+  "name": "konfirmation-1",
+  "title": "Konfirmation",
+  "style": "konfirmation",
+  "captures": 1,
+  "defaults": {
+   "names": "Lena",
+   "accent": "#5E7A64"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.012,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.4955,
+    "y": 0.03,
+    "w": 0.009,
+    "h": 0.045,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.478,
+    "y": 0.042,
+    "w": 0.044,
+    "h": 0.006,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "Konfirmation",
+    "x": 0.25,
+    "y": 0.085,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.1,
+    "y": 0.115,
+    "w": 0.8,
+    "h": 0.065,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#26302A"
+   },
+   {
+    "type": "text",
+    "text": "„{verse}“",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.84,
+    "h": 0.045,
+    "font": "CormorantGaramond-MediumItalic",
+    "color": "#26302A",
+    "if": "verse"
+   },
+   {
+    "type": "text",
+    "text": "{verse_ref}",
+    "x": 0.15,
+    "y": 0.922,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "verse_ref"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.95,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.07,
+    "y": 0.2,
+    "w": 0.8600000000000001,
+    "h": 0.6599999999999999
+   }
+  ]
+ },
+ {
+  "name": "konfirmation-2",
+  "title": "Konfirmation",
+  "style": "konfirmation",
+  "captures": 2,
+  "defaults": {
+   "names": "Lena",
+   "accent": "#5E7A64"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.012,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.4955,
+    "y": 0.03,
+    "w": 0.009,
+    "h": 0.045,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.478,
+    "y": 0.042,
+    "w": 0.044,
+    "h": 0.006,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "Konfirmation",
+    "x": 0.25,
+    "y": 0.085,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.1,
+    "y": 0.115,
+    "w": 0.8,
+    "h": 0.065,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#26302A"
+   },
+   {
+    "type": "text",
+    "text": "„{verse}“",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.84,
+    "h": 0.045,
+    "font": "CormorantGaramond-MediumItalic",
+    "color": "#26302A",
+    "if": "verse"
+   },
+   {
+    "type": "text",
+    "text": "{verse_ref}",
+    "x": 0.15,
+    "y": 0.922,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "verse_ref"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.95,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.07,
+    "y": 0.2,
+    "w": 0.8600000000000001,
+    "h": 0.31999999999999995
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.07,
+    "y": 0.54,
+    "w": 0.8600000000000001,
+    "h": 0.31999999999999995
+   }
+  ]
+ },
+ {
+  "name": "konfirmation-3",
+  "title": "Konfirmation",
+  "style": "konfirmation",
+  "captures": 3,
+  "defaults": {
+   "names": "Lena",
+   "accent": "#5E7A64"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.012,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.4955,
+    "y": 0.03,
+    "w": 0.009,
+    "h": 0.045,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.478,
+    "y": 0.042,
+    "w": 0.044,
+    "h": 0.006,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "Konfirmation",
+    "x": 0.25,
+    "y": 0.085,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.1,
+    "y": 0.115,
+    "w": 0.8,
+    "h": 0.065,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#26302A"
+   },
+   {
+    "type": "text",
+    "text": "„{verse}“",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.84,
+    "h": 0.045,
+    "font": "CormorantGaramond-MediumItalic",
+    "color": "#26302A",
+    "if": "verse"
+   },
+   {
+    "type": "text",
+    "text": "{verse_ref}",
+    "x": 0.15,
+    "y": 0.922,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "verse_ref"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.95,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.07,
+    "y": 0.2,
+    "w": 0.8600000000000001,
+    "h": 0.3827999999999999
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.07,
+    "y": 0.6028,
+    "w": 0.42000000000000004,
+    "h": 0.25719999999999993
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.51,
+    "y": 0.6028,
+    "w": 0.42000000000000004,
+    "h": 0.25719999999999993
+   }
+  ]
+ },
+ {
+  "name": "konfirmation-4",
+  "title": "Konfirmation",
+  "style": "konfirmation",
+  "captures": 4,
+  "defaults": {
+   "names": "Lena",
+   "accent": "#5E7A64"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FFFFFF"
+   },
+   {
+    "type": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.012,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.4955,
+    "y": 0.03,
+    "w": 0.009,
+    "h": 0.045,
+    "color": "{accent}"
+   },
+   {
+    "type": "rect",
+    "x": 0.478,
+    "y": 0.042,
+    "w": 0.044,
+    "h": 0.006,
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "Konfirmation",
+    "x": 0.25,
+    "y": 0.085,
+    "w": 0.5,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.1,
+    "y": 0.115,
+    "w": 0.8,
+    "h": 0.065,
+    "font": "CormorantGaramond-SemiBold",
+    "color": "#26302A"
+   },
+   {
+    "type": "text",
+    "text": "„{verse}“",
+    "x": 0.08,
+    "y": 0.875,
+    "w": 0.84,
+    "h": 0.045,
+    "font": "CormorantGaramond-MediumItalic",
+    "color": "#26302A",
+    "if": "verse"
+   },
+   {
+    "type": "text",
+    "text": "{verse_ref}",
+    "x": 0.15,
+    "y": 0.922,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "verse_ref"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.15,
+    "y": 0.95,
+    "w": 0.7,
+    "h": 0.022,
+    "font": "Anton-Regular",
+    "color": "#4A564E",
+    "upper": true,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.07,
+    "y": 0.2,
+    "w": 0.42000000000000004,
+    "h": 0.31999999999999995
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.51,
+    "y": 0.2,
+    "w": 0.42000000000000004,
+    "h": 0.31999999999999995
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.07,
+    "y": 0.54,
+    "w": 0.42000000000000004,
+    "h": 0.31999999999999995
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.51,
+    "y": 0.54,
+    "w": 0.42000000000000004,
+    "h": 0.31999999999999995
+   }
+  ]
+ }
+]
