@@ -191,9 +191,11 @@ DEFAULT = odict((
             ("layout_style",
                 ('',
                  "Print layout style from the templates: 'hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', "
-                 "'weihnachten', 'party', 'magazin', 'konzert', 'firma' (empty for the classic picture)",
+                 "'weihnachten', 'party', 'magazin', 'konzert', 'firma', 'popart', 'comic', 'collage', 'kontaktabzug', "
+                 "'destijl' (empty for the classic picture)",
                  "Layout style", ['', 'hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', 'weihnachten',
-                                  'party', 'magazin', 'konzert', 'firma'])),
+                                  'party', 'magazin', 'konzert', 'firma', 'popart', 'comic', 'collage',
+                                  'kontaktabzug', 'destijl'])),
             ("layout_directory",
                 ('',
                  "Directory of additional layout templates (JSON files)",

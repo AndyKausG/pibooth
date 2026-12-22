@@ -1,0 +1,514 @@
+[
+ {
+  "name": "popart-1",
+  "title": "Pop-Art",
+  "style": "popart",
+  "captures": 1,
+  "defaults": {
+   "names": "Superstar"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FFE600"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.056999999999999995,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#1B1464",
+     "#FF3EA5",
+     "#FFE600"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF3EA5"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.522,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#7A0019",
+     "#00C2D1",
+     "#FFF3B0"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#00C2D1"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.056999999999999995,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#0B3D2E",
+     "#FF7A00",
+     "#C6FF00"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF7A00"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.522,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#2B0057",
+     "#FFD000",
+     "#7DF9FF"
+    ]
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.9,
+    "w": 0.62,
+    "h": 0.07,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.6,
+    "y": 0.925,
+    "w": 0.35,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#FFE600",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   }
+  ]
+ },
+ {
+  "name": "popart-2",
+  "title": "Pop-Art",
+  "style": "popart",
+  "captures": 2,
+  "defaults": {
+   "names": "Superstar"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FFE600"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.056999999999999995,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#1B1464",
+     "#FF3EA5",
+     "#FFE600"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF3EA5"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.522,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#7A0019",
+     "#00C2D1",
+     "#FFF3B0"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#00C2D1"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.056999999999999995,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#0B3D2E",
+     "#FF7A00",
+     "#C6FF00"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF7A00"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.522,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#2B0057",
+     "#FFD000",
+     "#7DF9FF"
+    ]
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.9,
+    "w": 0.62,
+    "h": 0.07,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.6,
+    "y": 0.925,
+    "w": 0.35,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#FFE600",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   }
+  ]
+ },
+ {
+  "name": "popart-3",
+  "title": "Pop-Art",
+  "style": "popart",
+  "captures": 3,
+  "defaults": {
+   "names": "Superstar"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FFE600"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.056999999999999995,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#1B1464",
+     "#FF3EA5",
+     "#FFE600"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF3EA5"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.522,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#7A0019",
+     "#00C2D1",
+     "#FFF3B0"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#00C2D1"
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.056999999999999995,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#0B3D2E",
+     "#FF7A00",
+     "#C6FF00"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF7A00"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.522,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#2B0057",
+     "#FFD000",
+     "#7DF9FF"
+    ]
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.9,
+    "w": 0.62,
+    "h": 0.07,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.6,
+    "y": 0.925,
+    "w": 0.35,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#FFE600",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   }
+  ]
+ },
+ {
+  "name": "popart-4",
+  "title": "Pop-Art",
+  "style": "popart",
+  "captures": 4,
+  "defaults": {
+   "names": "Superstar"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#111111"
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FFE600"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.056999999999999995,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#1B1464",
+     "#FF3EA5",
+     "#FFE600"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.05,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF3EA5"
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.522,
+    "y": 0.058,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#7A0019",
+     "#00C2D1",
+     "#FFF3B0"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.045,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#00C2D1"
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.056999999999999995,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#0B3D2E",
+     "#FF7A00",
+     "#C6FF00"
+    ]
+   },
+   {
+    "type": "rect",
+    "x": 0.51,
+    "y": 0.475,
+    "w": 0.445,
+    "h": 0.41,
+    "color": "#FF7A00"
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.522,
+    "y": 0.483,
+    "w": 0.421,
+    "h": 0.394,
+    "effect": "pop",
+    "colors": [
+     "#2B0057",
+     "#FFD000",
+     "#7DF9FF"
+    ]
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "x": 0.05,
+    "y": 0.9,
+    "w": 0.62,
+    "h": 0.07,
+    "font": "Anton-Regular",
+    "color": "#FFFFFF",
+    "align": "left",
+    "upper": true
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "x": 0.6,
+    "y": 0.925,
+    "w": 0.35,
+    "h": 0.025,
+    "font": "Anton-Regular",
+    "color": "#FFE600",
+    "align": "right",
+    "upper": true,
+    "if": "dateline"
+   }
+  ]
+ }
+]

@@ -19,7 +19,7 @@ def photos():
 
 def test_embedded_templates(templates):
     styles = ('hochzeit', 'geburtstag', 'kindergeburtstag', 'konfirmation', 'weihnachten', 'party', 'magazin',
-              'konzert', 'firma')
+              'konzert', 'firma', 'popart', 'comic', 'kontaktabzug', 'destijl')
     assert set(styles) <= set(layouts.get_styles(templates))
     for style in styles:
         assert sorted(t.captures for t in templates if t.style == style) == [1, 2, 3, 4]
@@ -110,3 +110,15 @@ def test_year_and_logo(tmpdir, photos):
     assert image.getpixel((int(image.width * 0.2), int(image.height * 0.1))) == (0, 0, 255)
     # Missing logo file: nothing drawn, no error
     layouts.render(template, photos, {'logo': str(tmpdir.join('missing.png'))}, dpi=50)
+
+
+def test_collage_from_one_photo(templates, photos):
+    assert layouts.choose(templates, 'collage', 4).captures == 2
+    template = layouts.choose(templates, 'collage', 1)
+    assert len([e for e in template.elements if e['type'] == 'photo']) > 4, "Pieces of the same photo"
+    layouts.render(template, photos, dpi=60)
+
+
+def test_popart_repeats_one_photo(templates):
+    template = layouts.choose(templates, 'popart', 1)
+    assert {e['index'] for e in template.elements if e['type'] == 'photo'} == {0}

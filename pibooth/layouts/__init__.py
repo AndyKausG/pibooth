@@ -91,7 +91,7 @@ class Template(object):
         self.elements = data['elements']
         if self.paper not in PAPERS:
             raise ValueError("Unknown paper '{}' in template '{}'".format(self.paper, self.name))
-        photos = sorted(e['index'] for e in self.elements if e['type'] == 'photo')
+        photos = sorted({e['index'] for e in self.elements if e['type'] == 'photo'})
         if photos != list(range(self.captures)):
             raise ValueError("Template '{}' shall have photo slots 0 to {}".format(self.name, self.captures - 1))
 
@@ -356,10 +356,21 @@ class Renderer(object):
         border = int(element.get('border', 0) * self.width)
         bottom = int(element.get('bottom', 0) * self.width)
         inner = (max(1, w - 2 * border), max(1, h - 2 * border - bottom))
-        photo = ImageOps.fit(self.photos[element['index']].convert('RGB'), inner,
-                             method=Image.Resampling.LANCZOS)
+        source = self.photos[element['index']].convert('RGB')
+        if element.get('crop'):  # Part of the photo: [x, y, w, h] fractions
+            cx, cy, cw, ch = element['crop']
+            source = source.crop((int(cx * source.width), int(cy * source.height),
+                                  int((cx + cw) * source.width), int((cy + ch) * source.height)))
+        photo = ImageOps.fit(source, inner, method=Image.Resampling.LANCZOS)
         if element.get('effect') == 'grayscale':
             photo = ImageOps.grayscale(photo).convert('RGB')
+        elif element.get('effect') == 'pop':  # Silkscreen: 3 flat colors
+            gray = ImageOps.autocontrast(ImageOps.grayscale(photo), cutoff=2)
+            gray = gray.point(lambda v: 0 if v < 80 else (128 if v < 165 else 255))
+            dark, mid, light = (self.color(value)[:3] for value in element['colors'])
+            photo = ImageOps.colorize(gray, dark, light, mid=mid)
+        elif element.get('effect') == 'halftone':
+            photo = self.halftone(photo, element)
         elif element.get('effect') == 'duotone':
             gray = ImageOps.autocontrast(ImageOps.grayscale(photo), cutoff=1)
             photo = ImageOps.colorize(gray, self.color(element.get('dark', '#111111'))[:3],
@@ -378,6 +389,42 @@ class Renderer(object):
             ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=255)
             tile.putalpha(mask)
         self.paste(page, tile, (x + w / 2, y + h / 2), element.get('rotate', 0), element.get('shadow', False))
+
+    def halftone(self, photo, element):
+        """Comic dots: dark dots on paper color, bigger where the photo is
+        darker, over a lighter copy of the photo.
+        """
+        step = max(4, int(element.get('step', 0.012) * self.width))
+        gray = ImageOps.autocontrast(ImageOps.grayscale(photo), cutoff=2)
+        small = gray.resize((max(1, photo.width // step), max(1, photo.height // step)), Image.Resampling.BOX)
+        tint = self.color(element.get('tint', '#FFFFFF'))[:3]
+        base = ImageOps.colorize(gray, self.color(element.get('dark', '#1A1A1A'))[:3], tint)
+        result = Image.blend(base, Image.new('RGB', photo.size, tint), 0.3)
+        draw = ImageDraw.Draw(result)
+        fill = self.color(element.get('dark', '#1A1A1A'))
+        for y in range(small.height):
+            for x in range(small.width):
+                radius = (1 - small.getpixel((x, y)) / 255) ** 1.6 * step * 0.5
+                if radius > 0.6:
+                    cx, cy = x * step + step / 2, y * step + step / 2
+                    draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=fill)
+        return result
+
+    def draw_bubble(self, page, element):
+        """Speech bubble (ellipse with a tail toward tail_x, tail_y).
+        """
+        x, y, w, h = self.box(element)
+        outline = max(2, int(element.get('outline_width', 0.006) * self.width))
+        tx, ty = element.get('tail_x', 0.2) * self.width, element.get('tail_y', 0.3) * self.height
+        draw = ImageDraw.Draw(page)
+        cx, cy = x + w / 2, y + h / 2
+        tail = [(cx - w * 0.12, cy + h * 0.2), (tx, ty), (cx + w * 0.05, cy + h * 0.3)]
+        fill, ink = self.color(element.get('color', '#FFFFFF')), self.color(element.get('outline', '#111111'))
+        draw.polygon(tail, fill=fill, outline=ink, width=outline)
+        draw.ellipse((x, y, x + w, y + h), fill=fill, outline=ink, width=outline)
+        inset = outline * 2
+        draw.polygon([(p[0] + (cx - p[0]) * 0.1, p[1] + (cy - p[1]) * 0.1) for p in tail[::2]] + [(cx, cy)], fill=fill)
+        draw.ellipse((x + inset, y + inset, x + w - inset, y + h - inset), fill=fill)
 
     def draw_text(self, page, element):
         text = self.text(element['text'])
