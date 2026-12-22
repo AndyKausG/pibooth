@@ -191,3 +191,14 @@ def test_autostart_file_removed(autostart_cfg):
     config.set('GENERAL', 'autostart', 'False')
     config.handle_autostart()
     assert not desktop_file.check()
+
+
+def test_autostart_file_with_restart(autostart_cfg):
+    config, desktop_file = autostart_cfg
+    config.set('GENERAL', 'autostart_restart', 'True')
+    config.handle_autostart()
+    assert 'Exec=bash -c "until /venv/bin/pibooth; do sleep 5; done"\n' in desktop_file.read()
+
+    config.set('GENERAL', 'autostart_delay', '5')
+    config.handle_autostart()
+    assert 'Exec=bash -c "sleep 5 && until /venv/bin/pibooth; do sleep 5; done"\n' in desktop_file.read()

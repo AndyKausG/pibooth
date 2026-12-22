@@ -68,6 +68,10 @@ DEFAULT = odict((
                 (0,
                  "How long to wait in seconds before start pibooth at Raspberry Pi startup",
                  "Auto-start delay", [str(i) for i in range(0, 121, 5)])),
+            ("autostart_restart",
+                (False,
+                 "Restart pibooth automatically when it was stopped by an error (auto-start only)",
+                 "Restart on error", ['True', 'False'])),
             ("debug",
                 (False,
                  "In debug mode, exceptions are not caught, logs are more verbose, pictures are cleared at startup",
@@ -386,12 +390,19 @@ class PiConfigParser(RawConfigParser):
         dirname = osp.dirname(filename)
         enable = self.getboolean('GENERAL', 'autostart')
         delay = self.getint('GENERAL', 'autostart_delay')
+        restart = self.getboolean('GENERAL', 'autostart_restart')
         if enable:
             command = get_launch_command()
             content = "[Desktop Entry]\nName=pibooth\n"
+            script = shlex.quote(command)
+            if restart:
+                # Started again as long as it does not exit normally (exit from
+                # the menu); 'pkill pibooth' restarts it as well
+                script = "until {}; do sleep 5; done".format(script)
             if delay > 0:
-                content += "Exec=bash -c {}\n".format(
-                    desktop_quote("sleep {} && {}".format(delay, shlex.quote(command))))
+                script = "sleep {} && {}".format(delay, script)
+            if restart or delay > 0:
+                content += "Exec=bash -c {}\n".format(desktop_quote(script))
             else:
                 content += "Exec={}\n".format(desktop_quote(command))
             content += "Type=application\n"

@@ -5,6 +5,7 @@
 """
 
 import os
+import sys
 import os.path as osp
 import tempfile
 import shutil
@@ -457,9 +458,11 @@ class PiApplication(object):
         except Exception as ex:
             LOGGER.error(str(ex), exc_info=True)
             LOGGER.error(get_crash_message())
+            return 1  # Let a supervisor (auto-start with restart) start pibooth again
         finally:
             self._pm.hook.pibooth_cleanup(app=self)
             pygame.quit()
+        return 0
 
 
 def main():
@@ -499,6 +502,10 @@ def main():
 
     if not options.nolog:
         filename = osp.join(tempfile.gettempdir(), 'pibooth.log')
+        if osp.isfile(filename):
+            # Keep the log of the previous run: after a crash and an automatic
+            # restart, it is the one explaining what happened
+            os.replace(filename, osp.join(tempfile.gettempdir(), 'pibooth.previous.log'))
     else:
         filename = None
     configure_logging(options.logging, '[ %(levelname)-8s] %(name)-18s: %(message)s', filename=filename)
@@ -538,7 +545,7 @@ def main():
     else:
         LOGGER.info("Starting the photo booth application %s", GPIO_INFO)
         app = PiApplication(config, plugin_manager)
-        app.main_loop()
+        sys.exit(app.main_loop())
 
 
 if __name__ == '__main__':
