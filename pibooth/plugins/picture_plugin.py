@@ -47,7 +47,8 @@ class PicturePlugin(object):
         if not date:
             date = datetime.strptime(app.capture_date, "%Y-%m-%d-%H-%M-%S").strftime('%d.%m.%Y')
         variables = {'date': date}
-        for name in ('names', 'event', 'place', 'age', 'accent', 'verse', 'verse_ref', 'claim', 'url'):
+        for name in ('names', 'event', 'place', 'age', 'accent', 'verse', 'verse_ref', 'claim', 'url',
+                     'bubble'):
             variables[name] = cfg.get('PICTURE', 'layout_' + name).strip('"')
         variables['logo'] = cfg.getpath('PICTURE', 'layout_logo')
         return variables

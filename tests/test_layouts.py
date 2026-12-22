@@ -122,3 +122,60 @@ def test_collage_from_one_photo(templates, photos):
 def test_popart_repeats_one_photo(templates):
     template = layouts.choose(templates, 'popart', 1)
     assert {e['index'] for e in template.elements if e['type'] == 'photo'} == {0}
+
+
+def test_crop_box_without_faces():
+    from pibooth.layouts import faces
+    assert faces.crop_box((400, 200), (100, 100), []) == (100, 0, 200, 200)
+
+
+def test_crop_box_follows_faces():
+    from pibooth.layouts import faces
+    x, _, w, _ = faces.crop_box((400, 200), (100, 100), [(330, 40, 40, 40)])
+    assert (x, w) == (200, 200), "Shifted to the right, inside the photo"
+    _, y, _, h = faces.crop_box((200, 400), (100, 100), [(80, 20, 40, 40)])
+    assert (y, h) == (0, 200), "Face at the top: crop at the top"
+
+
+def test_bubble_beside_the_face(tmpdir, photos, monkeypatch):
+    from pibooth.layouts import faces
+    template = _template(tmpdir, [
+        {'type': 'photo', 'index': 0, 'x': 0, 'y': 0.2, 'w': 1, 'h': 0.6},
+        {'type': 'bubble', 'anchor': 0, 'x': 0, 'y': 0, 'w': 0.3, 'h': 0.1, 'text': 'WOW!'}])
+    # Face at the top right of the photo: the bubble goes to the left
+    monkeypatch.setattr(faces, 'detect', lambda image: [(450, 20, 80, 80)])
+    renderer = layouts.Renderer(template, photos, dpi=50)
+    renderer.render()
+    box, tip = renderer.bubble_place(template.elements[1], (60, 35))
+    face = renderer.faces_on_page[0][0]
+    assert box[0] + box[2] < face[0], "Not over the face"
+    assert tip[0] > box[0] + box[2] / 2, "Tail toward the face"
+
+
+def test_bubble_fallback_without_face(tmpdir, photos, monkeypatch):
+    from pibooth.layouts import faces
+    template = _template(tmpdir, [
+        {'type': 'photo', 'index': 0, 'x': 0, 'y': 0.2, 'w': 1, 'h': 0.6},
+        {'type': 'bubble', 'anchor': 0, 'x': 0, 'y': 0, 'w': 0.3, 'h': 0.1}])
+    monkeypatch.setattr(faces, 'detect', lambda image: [])
+    renderer = layouts.Renderer(template, photos, dpi=50)
+    renderer.render()
+    box, _ = renderer.bubble_place(template.elements[1], (60, 35))
+    top = renderer.placed[0][1]
+    assert box[1] < top < box[1] + box[3], "Overlapping the top edge of the photo"
+
+
+def test_detect_without_opencv(monkeypatch, photos):
+    from pibooth.layouts import faces
+    monkeypatch.setattr(faces, 'cv2', None)
+    assert faces.detect(photos[0]) == []
+
+
+@pytest.mark.skipif(not __import__('pibooth.layouts.faces', fromlist=['x']).available(), reason="No OpenCV")
+def test_detect_real_faces():
+    import os
+    from pibooth.layouts import faces
+    path = os.path.join(os.path.dirname(__file__), 'captures', 'landscape')
+    with Image.open(os.path.join(path, sorted(f for f in os.listdir(path) if f.startswith('capture'))[1])) as image:
+        image.load()
+        assert len(faces.detect(image)) >= 2

@@ -41,7 +41,7 @@ sudo apt-get update
 # python3-pygame comes from the distribution: its SDL is built with the KMSDRM
 # driver needed by the kiosk mode (the SDL bundled in the pip wheels may not be)
 sudo apt-get install -y --no-install-recommends \
-    git python3-venv python3-dev python3-pygame build-essential pkg-config \
+    git python3-venv python3-dev python3-pygame python3-opencv build-essential pkg-config \
     gphoto2 libgphoto2-dev \
     cups libcups2-dev printer-driver-gutenprint \
     libjpeg-dev zlib1g-dev

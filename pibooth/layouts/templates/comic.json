@@ -5,7 +5,8 @@
   "style": "comic",
   "captures": 1,
   "defaults": {
-   "names": "Die Party des Jahres"
+   "names": "Die Party des Jahres",
+   "bubble": "WOW!"
   },
   "elements": [
    {
@@ -60,23 +61,12 @@
    },
    {
     "type": "bubble",
-    "x": 0.544,
-    "y": 0.185,
-    "w": 0.34,
-    "h": 0.1,
-    "tail_x": 0.544,
-    "tail_y": 0.33
-   },
-   {
-    "type": "text",
-    "text": "WOW!",
-    "x": 0.5840000000000001,
-    "y": 0.2,
-    "w": 0.26,
-    "h": 0.07,
-    "font": "Bangers-Regular",
-    "color": "#111111",
-    "rotate": -4
+    "anchor": 0,
+    "x": 0,
+    "y": 0,
+    "w": 0.32,
+    "h": 0.09,
+    "text": "{bubble}"
    },
    {
     "type": "starburst",
@@ -137,7 +127,8 @@
   "style": "comic",
   "captures": 2,
   "defaults": {
-   "names": "Die Party des Jahres"
+   "names": "Die Party des Jahres",
+   "bubble": "POW!"
   },
   "elements": [
    {
@@ -212,23 +203,12 @@
    },
    {
     "type": "bubble",
-    "x": 0.544,
-    "y": 0.185,
-    "w": 0.34,
-    "h": 0.1,
-    "tail_x": 0.544,
-    "tail_y": 0.33
-   },
-   {
-    "type": "text",
-    "text": "POW!",
-    "x": 0.5840000000000001,
-    "y": 0.2,
-    "w": 0.26,
-    "h": 0.07,
-    "font": "Bangers-Regular",
-    "color": "#111111",
-    "rotate": -4
+    "anchor": 0,
+    "x": 0,
+    "y": 0,
+    "w": 0.32,
+    "h": 0.09,
+    "text": "{bubble}"
    },
    {
     "type": "starburst",
@@ -289,7 +269,8 @@
   "style": "comic",
   "captures": 3,
   "defaults": {
-   "names": "Die Party des Jahres"
+   "names": "Die Party des Jahres",
+   "bubble": "OMG!"
   },
   "elements": [
    {
@@ -384,23 +365,12 @@
    },
    {
     "type": "bubble",
-    "x": 0.544,
-    "y": 0.185,
-    "w": 0.34,
-    "h": 0.1,
-    "tail_x": 0.544,
-    "tail_y": 0.33
-   },
-   {
-    "type": "text",
-    "text": "OMG!",
-    "x": 0.5840000000000001,
-    "y": 0.2,
-    "w": 0.26,
-    "h": 0.07,
-    "font": "Bangers-Regular",
-    "color": "#111111",
-    "rotate": -4
+    "anchor": 0,
+    "x": 0,
+    "y": 0,
+    "w": 0.32,
+    "h": 0.09,
+    "text": "{bubble}"
    },
    {
     "type": "starburst",
@@ -461,7 +431,8 @@
   "style": "comic",
   "captures": 4,
   "defaults": {
-   "names": "Die Party des Jahres"
+   "names": "Die Party des Jahres",
+   "bubble": "YEAH!"
   },
   "elements": [
    {
@@ -576,23 +547,12 @@
    },
    {
     "type": "bubble",
-    "x": 0.2965,
-    "y": 0.185,
-    "w": 0.34,
-    "h": 0.1,
-    "tail_x": 0.2965,
-    "tail_y": 0.33
-   },
-   {
-    "type": "text",
-    "text": "YEAH!",
-    "x": 0.33649999999999997,
-    "y": 0.2,
-    "w": 0.26,
-    "h": 0.07,
-    "font": "Bangers-Regular",
-    "color": "#111111",
-    "rotate": -4
+    "anchor": 0,
+    "x": 0,
+    "y": 0,
+    "w": 0.32,
+    "h": 0.09,
+    "text": "{bubble}"
    },
    {
     "type": "starburst",

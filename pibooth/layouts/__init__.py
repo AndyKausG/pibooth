@@ -35,6 +35,7 @@ import os.path as osp
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 from pibooth import fonts
+from pibooth.layouts import faces
 from pibooth.utils import LOGGER
 
 TEMPLATES_DIR = osp.join(osp.dirname(osp.abspath(__file__)), 'templates')
@@ -173,6 +174,8 @@ class Renderer(object):
             self.variables['dateline'] = ' · '.join(str(self.variables[key]) for key in ('date', 'place')
                                                     if self.variables.get(key))
         self.width, self.height = template.size(dpi)
+        self.placed = {}  # Photo slot index: inner box on the page
+        self.faces_on_page = {}  # Photo slot index: faces boxes on the page
 
     def box(self, element):
         """Return the (x, y, w, h) box of the element in pixels.
@@ -356,12 +359,24 @@ class Renderer(object):
         border = int(element.get('border', 0) * self.width)
         bottom = int(element.get('bottom', 0) * self.width)
         inner = (max(1, w - 2 * border), max(1, h - 2 * border - bottom))
-        source = self.photos[element['index']].convert('RGB')
+        original = self.photos[element['index']]
+        source = original.convert('RGB')
         if element.get('crop'):  # Part of the photo: [x, y, w, h] fractions
             cx, cy, cw, ch = element['crop']
             source = source.crop((int(cx * source.width), int(cy * source.height),
                                   int((cx + cw) * source.width), int((cy + ch) * source.height)))
-        photo = ImageOps.fit(source, inner, method=Image.Resampling.LANCZOS)
+            photo = ImageOps.fit(source, inner, method=Image.Resampling.LANCZOS)
+        else:  # Crop keeping the faces
+            found = faces.detect(original) if element.get('faces', True) else []
+            sx, sy, sw, sh = faces.crop_box(source.size, inner, found)
+            photo = source.crop((sx, sy, sx + sw, sy + sh)).resize(inner, Image.Resampling.LANCZOS)
+            if element['index'] not in self.placed:
+                self.placed[element['index']] = (x + border, y + border, inner[0], inner[1])
+                scale_x, scale_y = inner[0] / sw, inner[1] / sh
+                self.faces_on_page[element['index']] = [
+                    (x + border + (fx - sx) * scale_x, y + border + (fy - sy) * scale_y, fw * scale_x, fh * scale_y)
+                    for fx, fy, fw, fh in found
+                    if sx <= fx + fw / 2 <= sx + sw and sy <= fy + fh / 2 <= sy + sh]
         if element.get('effect') == 'grayscale':
             photo = ImageOps.grayscale(photo).convert('RGB')
         elif element.get('effect') == 'pop':  # Silkscreen: 3 flat colors
@@ -410,21 +425,84 @@ class Renderer(object):
                     draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=fill)
         return result
 
-    def draw_bubble(self, page, element):
-        """Speech bubble (ellipse with a tail toward tail_x, tail_y).
+    def bubble_place(self, element, size):
+        """Return the bubble box (x, y, w, h) and the tail tip in pixels.
+
+        The bubble is placed beside the faces of the photo given by
+        ``anchor`` (index of a photo slot) and its tail points to the nearest
+        mouth. Without face, it overlaps the top edge of the photo.
         """
-        x, y, w, h = self.box(element)
+        bw, bh = size
+        px, py, pw, ph = self.placed[element['anchor']]
+        faces = []
+        for fx, fy, fw, fh in self.faces_on_page.get(element['anchor'], []):
+            faces.append((fx - fw * 0.2, fy - fh * 0.2, fw * 1.4, fh * 1.6))
+        margin = pw * 0.03
+        border_top = py - bh * 0.3
+        candidates = [(px + pw - bw - margin, py + margin), (px + margin, py + margin),
+                      (px + pw - bw - margin, border_top), (px + margin, border_top),
+                      (px + pw - bw - margin, py + ph - bh - margin), (px + margin, py + ph - bh - margin)]
+        if not faces:
+            x, y = candidates[2]
+            return (x, y, bw, bh), (x + bw * 0.25, py + bh * 0.9)
+
+        def overlap(box, face):
+            dx = min(box[0] + bw, face[0] + face[2]) - max(box[0], face[0])
+            dy = min(box[1] + bh, face[1] + face[3]) - max(box[1], face[1])
+            return max(0, dx) * max(0, dy)
+
+        def mouth(face):  # Expanded face box back to the mouth
+            return face[0] + face[2] / 2, face[1] + face[3] * 0.62
+
+        def score(pos):
+            hidden = sum(overlap(pos, face) for face in faces)
+            center = (pos[0] + bw / 2, pos[1] + bh / 2)
+            distance = min(math.dist(center, mouth(face)) for face in faces)
+            return hidden * 1000 + distance
+
+        x, y = min(candidates, key=score)
+        center = (x + bw / 2, y + bh / 2)
+        target = min((mouth(face) for face in faces), key=lambda m: math.dist(center, m))
+        dist = math.dist(center, target)
+        # Tip stops before the face, tail length limited
+        length = min(max(bh * 0.75, dist - faces[0][2] * 0.45), bh * 1.4)
+        tip = (center[0] + (target[0] - center[0]) / max(dist, 1) * length,
+               center[1] + (target[1] - center[1]) / max(dist, 1) * length)
+        return (x, y, bw, bh), tip
+
+    def draw_bubble(self, page, element):
+        """Speech bubble with a text. With ``anchor`` (photo slot index), it is
+        placed beside the faces of the photo, else at the box of the element.
+        """
+        if element.get('anchor') is not None and element['anchor'] in self.placed:
+            _, _, w, h = self.box(element)
+            (x, y, w, h), tip = self.bubble_place(element, (w, h))
+        else:
+            x, y, w, h = self.box(element)
+            tip = (element.get('tail_x', 0.2) * self.width, element.get('tail_y', 0.3) * self.height)
         outline = max(2, int(element.get('outline_width', 0.006) * self.width))
-        tx, ty = element.get('tail_x', 0.2) * self.width, element.get('tail_y', 0.3) * self.height
-        draw = ImageDraw.Draw(page)
-        cx, cy = x + w / 2, y + h / 2
-        tail = [(cx - w * 0.12, cy + h * 0.2), (tx, ty), (cx + w * 0.05, cy + h * 0.3)]
         fill, ink = self.color(element.get('color', '#FFFFFF')), self.color(element.get('outline', '#111111'))
-        draw.polygon(tail, fill=fill, outline=ink, width=outline)
+        cx, cy = x + w / 2, y + h / 2
+        dist = max(1, math.dist((cx, cy), tip))
+        dx, dy = (tip[0] - cx) / dist, (tip[1] - cy) / dist
+        # Base of the tail inside the ellipse, perpendicular to its direction
+        radius = 1 / math.sqrt((dx / (w / 2)) ** 2 + (dy / (h / 2)) ** 2)
+        bx, by = cx + dx * radius * 0.6, cy + dy * radius * 0.6
+        half = w * 0.07
+        base1, base2 = (bx - dy * half, by + dx * half), (bx + dy * half, by - dx * half)
+        draw = ImageDraw.Draw(page)
+        draw.polygon([base1, tip, base2], fill=fill, outline=ink, width=outline)
         draw.ellipse((x, y, x + w, y + h), fill=fill, outline=ink, width=outline)
-        inset = outline * 2
-        draw.polygon([(p[0] + (cx - p[0]) * 0.1, p[1] + (cy - p[1]) * 0.1) for p in tail[::2]] + [(cx, cy)], fill=fill)
-        draw.ellipse((x + inset, y + inset, x + w - inset, y + h - inset), fill=fill)
+        shrink = outline * 1.6
+        inner = [(base1[0] + dy * shrink, base1[1] - dx * shrink),
+                 (tip[0] - dx * shrink * 2.5, tip[1] - dy * shrink * 2.5),
+                 (base2[0] - dy * shrink, base2[1] + dx * shrink)]
+        draw.polygon(inner, fill=fill)
+        if element.get('text'):
+            self.draw_text(page, {'text': element['text'], 'font': element.get('font', 'Bangers-Regular'),
+                                  'color': element.get('text_color', '#111111'), 'rotate': element.get('rotate', -4),
+                                  'x': (x + w * 0.17) / self.width, 'y': (y + h * 0.2) / self.height,
+                                  'w': w * 0.66 / self.width, 'h': h * 0.6 / self.height})
 
     def draw_text(self, page, element):
         text = self.text(element['text'])
