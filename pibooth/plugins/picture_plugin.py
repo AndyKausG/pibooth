@@ -9,6 +9,7 @@ from pibooth.utils import LOGGER, PoolingTimer
 from pibooth.pictures import get_picture_factory
 from pibooth.pictures.pool import PicturesFactoryPool
 from pibooth.session import pick_captures
+from pibooth import layouts
 
 
 class PicturePlugin(object):
@@ -24,6 +25,47 @@ class PicturePlugin(object):
         self.picture_destroy_timer = PoolingTimer(0)
         self.second_previous_picture = None
         self.texts_vars = {}
+        self._templates = None
+        self._templates_dir = None
+
+    def _get_templates(self, cfg):
+        """Return the layout templates (embedded and from the configured
+        directory), loaded once.
+        """
+        directory = cfg.getpath('PICTURE', 'layout_directory')
+        if self._templates is None or directory != self._templates_dir:
+            dirs = [layouts.TEMPLATES_DIR] + ([directory] if directory else [])
+            self._templates = layouts.load_templates(dirs)
+            self._templates_dir = directory
+        return self._templates
+
+    @staticmethod
+    def _layout_variables(cfg, app):
+        """Return the values of the variables of the layout texts.
+        """
+        date = cfg.get('PICTURE', 'layout_date').strip('"')
+        if not date:
+            date = datetime.strptime(app.capture_date, "%Y-%m-%d-%H-%M-%S").strftime('%d.%m.%Y')
+        variables = {'date': date}
+        for name in ('names', 'event', 'place', 'age', 'accent'):
+            variables[name] = cfg.get('PICTURE', 'layout_' + name).strip('"')
+        return variables
+
+    def _build_from_template(self, cfg, app, captures):
+        """Build the final picture with a layout template, return None if the
+        style has no template.
+        """
+        style = cfg.get('PICTURE', 'layout_style').strip('"')
+        template = layouts.choose(self._get_templates(cfg), style, len(captures))
+        if not template:
+            LOGGER.warning("No layout template of style '%s' for %s capture(s)", style, len(captures))
+            return None
+        LOGGER.info("Creating the final picture with the layout '%s'", template.name)
+        try:
+            return layouts.render(template, captures[:template.captures], self._layout_variables(cfg, app))
+        except (ValueError, OSError) as ex:
+            LOGGER.error("Layout '%s' can not be drawn: %s", template.name, ex)
+            return None
 
     def _reset_vars(self, app):
         """Destroy final picture (can not be used anymore).
@@ -123,6 +165,16 @@ class PicturePlugin(object):
             for capture in captures:
                 count = captures.index(capture)
                 capture.save(osp.join(rawdir, "pibooth{:03}.jpg".format(count)))
+
+        picture = None
+        if cfg.get('PICTURE', 'layout_style').strip('"'):
+            picture = self._build_from_template(cfg, app, assembled)
+        if picture is not None:
+            app.previous_picture = picture
+            for savedir in cfg.gettuple('GENERAL', 'directory', 'path'):
+                app.previous_picture_file = osp.join(savedir, app.picture_filename)
+                layouts.save(picture, app.previous_picture_file)
+            return
 
         LOGGER.info("Creating the final picture")
         default_factory = get_picture_factory(assembled, cfg.get('PICTURE', 'orientation'))

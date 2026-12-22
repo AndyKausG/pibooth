@@ -1,0 +1,302 @@
+[
+ {
+  "name": "hochzeit-klassisch-1",
+  "title": "Hochzeit · klassisch",
+  "style": "hochzeit",
+  "captures": 1,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#5B4630"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FBF7F0"
+   },
+   {
+    "type": "frame",
+    "x": 0.045,
+    "y": 0.03,
+    "w": 0.91,
+    "h": 0.94,
+    "color": "#CDBB98",
+    "width": 0.002
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.09,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.62
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "font": "GreatVibes-Regular",
+    "color": "{accent}",
+    "x": 0.1,
+    "y": 0.71,
+    "w": 0.8,
+    "h": 0.1
+   },
+   {
+    "type": "rect",
+    "x": 0.38,
+    "y": 0.815,
+    "w": 0.24,
+    "h": 0.0015,
+    "color": "#CDBB98"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.15,
+    "y": 0.855,
+    "w": 0.7,
+    "h": 0.03,
+    "if": "dateline"
+   }
+  ]
+ },
+ {
+  "name": "hochzeit-klassisch-2",
+  "title": "Hochzeit · klassisch",
+  "style": "hochzeit",
+  "captures": 2,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#5B4630"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FBF7F0"
+   },
+   {
+    "type": "frame",
+    "x": 0.045,
+    "y": 0.03,
+    "w": 0.91,
+    "h": 0.94,
+    "color": "#CDBB98",
+    "width": 0.002
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.09,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.32
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.09,
+    "y": 0.395,
+    "w": 0.82,
+    "h": 0.32
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "font": "GreatVibes-Regular",
+    "color": "{accent}",
+    "x": 0.1,
+    "y": 0.74,
+    "w": 0.8,
+    "h": 0.1
+   },
+   {
+    "type": "rect",
+    "x": 0.38,
+    "y": 0.845,
+    "w": 0.24,
+    "h": 0.0015,
+    "color": "#CDBB98"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.15,
+    "y": 0.875,
+    "w": 0.7,
+    "h": 0.03,
+    "if": "dateline"
+   }
+  ]
+ },
+ {
+  "name": "hochzeit-klassisch-3",
+  "title": "Hochzeit · klassisch",
+  "style": "hochzeit",
+  "captures": 3,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#5B4630"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FBF7F0"
+   },
+   {
+    "type": "frame",
+    "x": 0.045,
+    "y": 0.03,
+    "w": 0.91,
+    "h": 0.94,
+    "color": "#CDBB98",
+    "width": 0.002
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.09,
+    "y": 0.06,
+    "w": 0.82,
+    "h": 0.36
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.09,
+    "y": 0.435,
+    "w": 0.4,
+    "h": 0.27
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.51,
+    "y": 0.435,
+    "w": 0.4,
+    "h": 0.27
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "font": "GreatVibes-Regular",
+    "color": "{accent}",
+    "x": 0.1,
+    "y": 0.73,
+    "w": 0.8,
+    "h": 0.1
+   },
+   {
+    "type": "rect",
+    "x": 0.38,
+    "y": 0.835,
+    "w": 0.24,
+    "h": 0.0015,
+    "color": "#CDBB98"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.15,
+    "y": 0.87,
+    "w": 0.7,
+    "h": 0.03,
+    "if": "dateline"
+   }
+  ]
+ },
+ {
+  "name": "hochzeit-klassisch-4",
+  "title": "Hochzeit · klassisch",
+  "style": "hochzeit",
+  "captures": 4,
+  "defaults": {
+   "names": "Anna & Ben",
+   "accent": "#5B4630"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "#FBF7F0"
+   },
+   {
+    "type": "frame",
+    "x": 0.045,
+    "y": 0.03,
+    "w": 0.91,
+    "h": 0.94,
+    "color": "#CDBB98",
+    "width": 0.002
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.09,
+    "y": 0.06,
+    "w": 0.4,
+    "h": 0.3
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.51,
+    "y": 0.06,
+    "w": 0.4,
+    "h": 0.3
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.09,
+    "y": 0.375,
+    "w": 0.4,
+    "h": 0.3
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.51,
+    "y": 0.375,
+    "w": 0.4,
+    "h": 0.3
+   },
+   {
+    "type": "text",
+    "text": "{names}",
+    "font": "GreatVibes-Regular",
+    "color": "{accent}",
+    "x": 0.1,
+    "y": 0.71,
+    "w": 0.8,
+    "h": 0.1
+   },
+   {
+    "type": "rect",
+    "x": 0.38,
+    "y": 0.815,
+    "w": 0.24,
+    "h": 0.0015,
+    "color": "#CDBB98"
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.15,
+    "y": 0.855,
+    "w": 0.7,
+    "h": 0.03,
+    "if": "dateline"
+   }
+  ]
+ }
+]

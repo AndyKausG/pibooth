@@ -127,3 +127,15 @@ def test_fixed_mode_end_to_end(tmpdir):
     assert burnin.done == 3 and not burnin.errors
     assert camera.taken in range(3, 13)  # 1 or 4 captures per sequence
     assert os.path.isfile(burnin.report_file)
+
+
+def test_layout_templates_end_to_end(tmpdir):
+    app, burnin, camera = run_burnin(tmpdir, 4, {('PICTURE', 'session_mode'): 'True',
+                                                 ('PICTURE', 'layout_style'): 'hochzeit',
+                                                 ('PICTURE', 'layout_names'): 'Anna & Ben'})
+    assert burnin.done == 4 and not burnin.errors
+    pictures = [f for f in tmpdir.join('pictures').listdir() if f.ext == '.jpg']
+    assert len(pictures) == 4
+    from PIL import Image as PilImage
+    with PilImage.open(str(pictures[0])) as image:
+        assert image.size == (1181, 1748)

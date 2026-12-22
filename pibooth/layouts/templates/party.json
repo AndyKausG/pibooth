@@ -1,0 +1,398 @@
+[
+ {
+  "name": "party-1",
+  "title": "Party & Event",
+  "style": "party",
+  "captures": 1,
+  "defaults": {
+   "event": "Party",
+   "accent": "#FFE500",
+   "sticker": "Ich war\ndabei!"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.035,
+    "w": 0.62,
+    "h": 0.1
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.5,
+    "h": 0.03,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.2,
+    "w": 0.9,
+    "h": 0.73,
+    "rotate": -1.5,
+    "border": 0.014
+   },
+   {
+    "type": "circle",
+    "x": 0.7,
+    "y": 0.025,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#0B0B0B",
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "{sticker}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.735,
+    "y": 0.06,
+    "w": 0.19,
+    "h": 0.105,
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "right",
+    "x": 0.6,
+    "y": 0.958,
+    "w": 0.35,
+    "h": 0.022
+   }
+  ]
+ },
+ {
+  "name": "party-2",
+  "title": "Party & Event",
+  "style": "party",
+  "captures": 2,
+  "defaults": {
+   "event": "Party",
+   "accent": "#FFE500",
+   "sticker": "Ich war\ndabei!"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.035,
+    "w": 0.62,
+    "h": 0.1
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.5,
+    "h": 0.03,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.2,
+    "w": 0.9,
+    "h": 0.36,
+    "rotate": -1.5,
+    "border": 0.014
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.05,
+    "y": 0.58,
+    "w": 0.9,
+    "h": 0.36,
+    "rotate": 1.5,
+    "border": 0.014
+   },
+   {
+    "type": "circle",
+    "x": 0.7,
+    "y": 0.025,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#0B0B0B",
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "{sticker}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.735,
+    "y": 0.06,
+    "w": 0.19,
+    "h": 0.105,
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "right",
+    "x": 0.6,
+    "y": 0.958,
+    "w": 0.35,
+    "h": 0.022
+   }
+  ]
+ },
+ {
+  "name": "party-3",
+  "title": "Party & Event",
+  "style": "party",
+  "captures": 3,
+  "defaults": {
+   "event": "Party",
+   "accent": "#FFE500",
+   "sticker": "Ich war\ndabei!"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.035,
+    "w": 0.62,
+    "h": 0.1
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.5,
+    "h": 0.03,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.2,
+    "w": 0.9,
+    "h": 0.4,
+    "rotate": -1,
+    "border": 0.014
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.05,
+    "y": 0.63,
+    "w": 0.44,
+    "h": 0.3,
+    "rotate": 1.5,
+    "border": 0.014
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.51,
+    "y": 0.63,
+    "w": 0.44,
+    "h": 0.3,
+    "rotate": -1.5,
+    "border": 0.014
+   },
+   {
+    "type": "circle",
+    "x": 0.7,
+    "y": 0.025,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#0B0B0B",
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "{sticker}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.735,
+    "y": 0.06,
+    "w": 0.19,
+    "h": 0.105,
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "right",
+    "x": 0.6,
+    "y": 0.958,
+    "w": 0.35,
+    "h": 0.022
+   }
+  ]
+ },
+ {
+  "name": "party-4",
+  "title": "Party & Event",
+  "style": "party",
+  "captures": 4,
+  "defaults": {
+   "event": "Party",
+   "accent": "#FFE500",
+   "sticker": "Ich war\ndabei!"
+  },
+  "elements": [
+   {
+    "type": "background",
+    "color": "{accent}"
+   },
+   {
+    "type": "text",
+    "text": "{event}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.035,
+    "w": 0.62,
+    "h": 0.1
+   },
+   {
+    "type": "text",
+    "text": "{dateline}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "left",
+    "x": 0.05,
+    "y": 0.14,
+    "w": 0.5,
+    "h": 0.03,
+    "if": "dateline"
+   },
+   {
+    "type": "photo",
+    "index": 0,
+    "x": 0.05,
+    "y": 0.2,
+    "w": 0.44,
+    "h": 0.36,
+    "rotate": -1.5,
+    "border": 0.014
+   },
+   {
+    "type": "photo",
+    "index": 1,
+    "x": 0.51,
+    "y": 0.2,
+    "w": 0.44,
+    "h": 0.36,
+    "rotate": 1.5,
+    "border": 0.014
+   },
+   {
+    "type": "photo",
+    "index": 2,
+    "x": 0.05,
+    "y": 0.58,
+    "w": 0.44,
+    "h": 0.36,
+    "rotate": 1,
+    "border": 0.014
+   },
+   {
+    "type": "photo",
+    "index": 3,
+    "x": 0.51,
+    "y": 0.58,
+    "w": 0.44,
+    "h": 0.36,
+    "rotate": -1,
+    "border": 0.014
+   },
+   {
+    "type": "circle",
+    "x": 0.7,
+    "y": 0.025,
+    "w": 0.26,
+    "h": 0.176,
+    "color": "#0B0B0B",
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "{sticker}",
+    "upper": true,
+    "font": "Anton-Regular",
+    "color": "{accent}",
+    "x": 0.735,
+    "y": 0.06,
+    "w": 0.19,
+    "h": 0.105,
+    "rotate": 10
+   },
+   {
+    "type": "text",
+    "text": "THEBOEX.DE",
+    "font": "Anton-Regular",
+    "color": "#0B0B0B",
+    "align": "right",
+    "x": 0.6,
+    "y": 0.958,
+    "w": 0.35,
+    "h": 0.022
+   }
+  ]
+ }
+]

@@ -62,6 +62,7 @@ def main():
         package_data={
             'pibooth': ['*.ini'],
             'pibooth.fonts': ['*.ttf'],
+            'pibooth.layouts': ['templates/*.json'],
             'pibooth.pictures': ['*/*.png'],
         },
         include_package_data=True,
