@@ -2,6 +2,7 @@
 
 import io
 import time
+import threading
 import pygame
 try:
     import gphoto2 as gp
@@ -17,6 +18,7 @@ from pibooth.pictures import sizing
 from pibooth.utils import LOGGER, PoolingTimer, pkill
 from pibooth.language import get_translated_text
 from pibooth.camera.base import BaseCamera
+from pibooth.camera.preview import PreviewGrabber
 
 
 def get_gp_camera_proxy(port=None):
@@ -95,6 +97,11 @@ class GpCamera(BaseCamera):
         self._gp_logcb = None
         self._preview_compatible = True
         self._preview_viewfinder = False
+        # Preview images fetched by a background thread (see 'PreviewGrabber')
+        self.preview_threaded = True
+        self._lock = threading.Lock()
+        self._grabber = None
+        self._grabber_frame = 0
 
     def _specific_initialization(self):
         """Camera initialization.
@@ -133,21 +140,66 @@ class GpCamera(BaseCamera):
             return image.transpose(Image.ROTATE_270)
         return image
 
+    def _fetch_preview_data(self):
+        """Return the JPEG data of a new preview image from the camera.
+        """
+        return self._cam.capture_preview().get_data_and_size()
+
+    def _process_preview_data(self, data, size, flip):
+        """Convert the JPEG data of a preview image to the image to display
+        in a rectangle of the given size.
+        """
+        image = Image.open(io.BytesIO(data))
+        image = self._rotate_image(image, self.preview_rotation)
+        # Crop to keep aspect ratio of the resolution
+        image = image.crop(sizing.new_size_by_croping_ratio(image.size, self.resolution))
+        # Resize to fit the available space in the window
+        image = image.resize(sizing.new_size_keep_aspect_ratio(image.size, size, 'outer'))
+        if flip:
+            image = image.transpose(Image.FLIP_LEFT_RIGHT)
+        return image
+
+    def _start_grabber(self):
+        """Start fetching the preview images in background.
+        """
+        self._stop_grabber()
+        # Only the transfer from the camera is done in background: the image
+        # is processed by the display loop meanwhile the next one is fetched
+        self._grabber = PreviewGrabber(self._fetch_preview_data, lambda data: data, self._lock)
+        self._grabber_frame = 0
+        self._grabber.start()
+
+    def _stop_grabber(self):
+        """Stop fetching the preview images in background.
+        """
+        if self._grabber:
+            self._grabber.stop()
+            self._grabber = None
+
+    def _get_grabbed_image(self):
+        """Return the newest image fetched in background, or None if the
+        background acquisition failed (the preview then goes on synchronously).
+        """
+        frame, data = self._grabber.get(self._grabber_frame)
+        if self._grabber.error is not None or data is None:
+            LOGGER.warning("Preview images are now fetched in the display loop")
+            self._stop_grabber()
+            self.preview_threaded = False
+            return None
+        self._grabber_frame = frame
+        rect = self.get_rect()
+        return self._process_preview_data(data, (rect.width, rect.height), self.preview_flip)
+
     def _get_preview_image(self):
         """Capture a new preview image.
         """
         rect = self.get_rect()
         if self._preview_compatible:
-            cam_file = self._cam.capture_preview()
-            image = Image.open(io.BytesIO(cam_file.get_data_and_size()))
-            image = self._rotate_image(image, self.preview_rotation)
-            # Crop to keep aspect ratio of the resolution
-            image = image.crop(sizing.new_size_by_croping_ratio(image.size, self.resolution))
-            # Resize to fit the available space in the window
-            image = image.resize(sizing.new_size_keep_aspect_ratio(image.size, (rect.width, rect.height), 'outer'))
-
-            if self.preview_flip:
-                image = image.transpose(Image.FLIP_LEFT_RIGHT)
+            image = self._get_grabbed_image() if self._grabber else None
+            if image is None:
+                with self._lock:
+                    data = self._fetch_preview_data()
+                image = self._process_preview_data(data, (rect.width, rect.height), self.preview_flip)
         else:
             image = Image.new('RGB', (rect.width, rect.height), color=(0, 0, 0))
 
@@ -229,6 +281,8 @@ class GpCamera(BaseCamera):
         if self._preview_compatible:
             if self._preview_viewfinder:
                 self.set_config_value('actions', 'viewfinder', 1)
+            if self.preview_threaded:
+                self._start_grabber()
             self._window.show_image(self._get_preview_image())
 
     def preview_countdown(self, timeout, alpha=80):
@@ -291,12 +345,14 @@ class GpCamera(BaseCamera):
     def stop_preview(self):
         """Stop the preview.
         """
+        self._stop_grabber()
         self._hide_overlay()
         self._window = None
 
     def capture(self, effect=None):
         """Capture a new picture.
         """
+        self._stop_grabber()  # The camera is needed for the capture
         if self._preview_viewfinder:
             self.set_config_value('actions', 'viewfinder', 0)
 
@@ -318,6 +374,7 @@ class GpCamera(BaseCamera):
     def quit(self):
         """Close the camera driver, it's definitive.
         """
+        self._stop_grabber()
         if self._cam:
             del self._gp_logcb  # Uninstall log callback
             self._cam.exit()

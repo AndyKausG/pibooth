@@ -34,6 +34,8 @@ class CameraPlugin(object):
                        cfg.getboolean('CAMERA', 'delete_internal_memory'),
                        cfg.get('CAMERA', 'autofocus'),
                        cfg.getfloat('CAMERA', 'lens_position'))
+        if hasattr(cam, 'preview_threaded'):
+            cam.preview_threaded = cfg.getboolean('CAMERA', 'preview_threaded')
         outcome.force_result(cam)
 
     @pibooth.hookimpl
