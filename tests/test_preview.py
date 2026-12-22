@@ -140,7 +140,7 @@ def test_dslr_preview_falls_back_to_the_display_loop_on_failure():
 
     def failing_once():
         calls['count'] += 1
-        if calls['count'] == 2:  # The first background fetch fails
+        if calls['count'] == 1:  # The first background fetch fails
             raise IOError("USB hiccup")
         return original()
 
