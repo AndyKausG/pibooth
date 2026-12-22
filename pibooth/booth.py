@@ -26,6 +26,7 @@ from pibooth.utils import (LOGGER, PoolingTimer, configure_logging, get_crash_me
                            set_logging_level, get_event_pos)
 from pibooth.states import StateMachine
 from pibooth.plugins import create_plugin_manager
+from pibooth.plugins.burnin_plugin import BurnInPlugin
 from pibooth.view import PiWindow
 from pibooth.view.pinpad import PinPad, GRANTED, CANCELLED
 from pibooth.config import PiConfigParser, PiConfigMenu
@@ -489,6 +490,12 @@ def main():
     parser.add_argument("--reset", action='store_true',
                         help=u"restore the default configuration/translations and exit")
 
+    parser.add_argument("--burnin", type=int, metavar='SESSIONS', default=0,
+                        help=u"burn-in test: run SESSIONS sessions without anybody, then exit with a report")
+
+    parser.add_argument("--burnin-print", type=int, metavar='N', default=0,
+                        help=u"burn-in test: print every N sessions (default: never print)")
+
     parser.add_argument("--nolog", action='store_true', default=False,
                         help=u"don't save console output in a file (avoid filling the /tmp directory)")
 
@@ -518,6 +525,9 @@ def main():
     # Register plugins
     plugin_manager.load_all_plugins(config.gettuple('GENERAL', 'plugins', 'path'),
                                     config.gettuple('GENERAL', 'plugins_disabled', str))
+    if options.burnin > 0:
+        plugin_manager.register(BurnInPlugin(plugin_manager, options.burnin, print_every=options.burnin_print),
+                                name=BurnInPlugin.name)
     LOGGER.info("Installed plugins: %s", ", ".join(
         [plugin_manager.get_friendly_name(p) for p in plugin_manager.list_external_plugins()]))
 
