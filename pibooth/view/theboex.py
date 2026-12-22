@@ -125,13 +125,13 @@ def halftone(size, color, step=18):
     return surface
 
 
-def confetti(size, count=70, seed=7):
+def confetti(size, count=70, seed=7, colors=(MUSTARD, WHITE, PINK, CYAN)):
     """Return a surface with confetti (always the same pattern).
     """
     rnd = random.Random(seed)
     surface = pygame.Surface(size, pygame.SRCALPHA)
     for _ in range(count):
-        color = rnd.choice((MUSTARD, WHITE, PINK, CYAN))
+        color = rnd.choice(colors)
         x, y = rnd.randrange(size[0]), rnd.randrange(size[1])
         w, h = rnd.randint(6, 14), rnd.randint(14, 28)
         piece = pygame.Surface((w, h), pygame.SRCALPHA)
@@ -318,7 +318,8 @@ class ProcessingBackground(TheBoexBackground):
 
 class FinishedBackground(TheBoexBackground):
 
-    """Last view: yellow ground, huge black thank you, a tilted polaroid.
+    """Last view: yellow ground, confetti, huge black thank you, a tilted
+    polaroid.
     """
 
     ground = LEMON
@@ -329,6 +330,7 @@ class FinishedBackground(TheBoexBackground):
 
     def build(self):
         width, height = self._rect.size
+        self.add(confetti((width, height), count=80, seed=5, colors=(BLACK, WHITE, PINK, CYAN)), topleft=(0, 0))
         self.add(polaroid((int(width * 0.24), int(width * 0.2)), -8), center=(int(width * 0.83), int(height * 0.7)))
         text = sticker_text((self._text or '').upper(), (int(width * 0.6), int(height * 0.5)), BLACK, max_chars=10)
         self.add(text, midleft=(self.margin, height // 2))
