@@ -64,6 +64,12 @@ class Background(object):
         self._rect = None
         self._name = image_name
         self._need_update = False
+        # One of the text variants is chosen for each new view: the window
+        # caches a view per text (see '__str__') so that the next ones may differ
+        try:
+            self._text = get_translated_text(image_name)
+        except EnvironmentError:  # Translation system not initialized yet
+            self._text = None
 
         self._background = None
         self._background_color = color
@@ -85,7 +91,7 @@ class Background(object):
         It is used in the main window to distinguish backgrounds in the cache
         thus each background string shall be uniq.
         """
-        return "{}({})".format(self.__class__.__name__, self._name)
+        return "{}({}:{})".format(self.__class__.__name__, self._name, self._text)
 
     def _make_outlines(self, size):
         """Return a red rectangle surface.
@@ -173,7 +179,7 @@ class Background(object):
         """Update text surfaces.
         """
         self._texts = []
-        text = get_translated_text(self._name)
+        text = self._text if self._text is not None else get_translated_text(self._name)
         if text:
             self._write_text(text, rect, align)
 
@@ -271,7 +277,7 @@ class IntroWithPrintBackground(IntroBackground):
         It is used in the main window to distinguish backgrounds in the cache
         thus each background string shall be uniq.
         """
-        return "{}({})".format(self.__class__.__name__, "intro_print")
+        return "{}({}:{})".format(self.__class__.__name__, "intro_print", self._text)
 
     def resize(self, screen):
         IntroBackground.resize(self, screen)
@@ -402,7 +408,7 @@ class ChosenBackground(Background):
         """Return background final name.
         It is used in the main window to distinguish background in the cache.
         """
-        return "{}({}{})".format(self.__class__.__name__, self._name, self.selected)
+        return "{}({}{}:{})".format(self.__class__.__name__, self._name, self.selected, self._text)
 
     def resize(self, screen):
         Background.resize(self, screen)

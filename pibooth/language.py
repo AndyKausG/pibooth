@@ -4,6 +4,7 @@
 """
 
 import io
+import random
 import os
 import os.path as osp
 from configparser import ConfigParser
@@ -13,6 +14,8 @@ from pibooth.utils import LOGGER, open_text_editor
 PARSER = ConfigParser()
 
 CURRENT = 'en'  # Dynamically set at startup
+
+VARIANTS_SEPARATOR = '|'
 
 DEFAULT = {
     'br': {
@@ -37,7 +40,7 @@ DEFAULT = {
         'pin_wrong': "PIN incorreto",
     },
     'de': {
-        'intro': "Foto aufnehmen",
+        'intro': "Foto aufnehmen|Zeit für ein Foto!|Bereit?",
         'intro_print': "Du kannst dieses\nFoto immer noch\nausdrucken",
         'choose': "Wähle Dein Layout",
         '1': "1 Foto",
@@ -45,14 +48,14 @@ DEFAULT = {
         '3': "3 Fotos",
         '4': "4 Fotos",
         'chosen': "Los geht's!",
-        'another': "Noch eins?",
+        'another': "Noch eins?|Eins geht noch!|Nochmal?|Zugabe?",
         'another_yes': "Klar!",
         'another_no': "Fertig",
-        'smile': "Bitte lächeln!",
-        'processing': "Bearbeitung...",
+        'smile': "Bitte lächeln!|Cheese!|Grinsa!|Alle lachen!",
+        'processing': "Bearbeitung...|Einen Moment...|Gleich fertig...",
         'print': "Foto drucken?",
         'print_forget': "Dieses Foto\nbitte löschen",
-        'finished': "Danke",
+        'finished': "Danke|Danke!|Ihr seid super!|Schön war's!",
         'oops': "Ups! Etwas ist schiefgelaufen",
         'pin': "PIN eingeben",
         'pin_wrong': "Falsche PIN",
@@ -79,7 +82,7 @@ DEFAULT = {
         'pin_wrong': "Forkert PIN",
     },
     'en': {
-        'intro': "Take a photo",
+        'intro': "Take a photo|Photo time!|Ready?",
         'intro_print': "Or you can\nstill print\nthis photo",
         'choose': "Choose your layout",
         '1': "1 photo",
@@ -87,14 +90,14 @@ DEFAULT = {
         '3': "3 photos",
         '4': "4 photos",
         'chosen': "Let's go!",
-        'another': "Another one?",
+        'another': "Another one?|One more?|Encore?",
         'another_yes': "Sure!",
         'another_no': "Done",
-        'smile': "Smile !",
-        'processing': "Processing...",
+        'smile': "Smile !|Cheese!|Say cheese!",
+        'processing': "Processing...|One moment...|Almost done...",
         'print': "Print the photo?",
         'print_forget': "Please\nforget this\nphoto",
-        'finished': "Thanks",
+        'finished': "Thanks|Thank you!|You rock!",
         'oops': "Oops something went wrong",
         'pin': "Enter the PIN",
         'pin_wrong': "Wrong PIN",
@@ -335,6 +338,21 @@ def get_supported_languages():
     return list(sorted(DEFAULT.keys()))
 
 
+def pick_variant(text):
+    """Return one of the variants of a text, chosen at random. The variants
+    are separated by ``|`` (``"Smile!|Cheese!"``), so that the guests do not
+    always read the same words.
+
+    :param text: text holding one or several variants
+    :type text: str
+    """
+    variants = [variant.strip() for variant in text.split(VARIANTS_SEPARATOR)]
+    variants = [variant for variant in variants if variant]
+    if not variants:
+        return text
+    return random.choice(variants)
+
+
 def get_translated_text(key):
     """Return the text corresponding to the key in the language defined in the config.
 
@@ -345,10 +363,10 @@ def get_translated_text(key):
         raise EnvironmentError("Translation system is not initialized")
 
     if PARSER.has_section(CURRENT) and PARSER.has_option(CURRENT, key):
-        return PARSER.get(CURRENT, key).strip('"')
+        return pick_variant(PARSER.get(CURRENT, key).strip('"'))
     elif PARSER.has_option('en', key):
         LOGGER.warning("Unsupported language '%s', fallback to English", CURRENT)
-        return PARSER.get('en', key).strip('"')
+        return pick_variant(PARSER.get('en', key).strip('"'))
 
     LOGGER.debug("No translation defined for '%s/%s' key", CURRENT, key)
     return None
