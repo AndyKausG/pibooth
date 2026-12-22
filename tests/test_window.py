@@ -96,3 +96,12 @@ def test_finished_portrait(init, captures_portrait):
 
 def test_finished_landscape(init, captures_landscape):
     loop(WIN.show_finished, captures_landscape[0])
+
+
+def test_kiosk_window_is_always_fullscreen(monkeypatch):
+    monkeypatch.setattr(pygame.display, 'get_driver', lambda: 'kmsdrm')
+    win = PiWindow("Kiosk", (400, 300))
+    assert win.is_fullscreen
+    assert win.surface.get_flags() & pygame.FULLSCREEN
+    win.toggle_fullscreen()  # No window to go back to
+    assert win.is_fullscreen

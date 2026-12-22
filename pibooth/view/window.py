@@ -15,6 +15,10 @@ from pibooth.utils import LOGGER
 from pibooth.pictures import sizing
 
 
+# SDL video drivers drawing directly on the screen, without desktop
+KIOSK_VIDEO_DRIVERS = ('kmsdrm', 'KMSDRM', 'fbcon', 'directfb')
+
+
 class PiWindow(object):
 
     """Class to handle the window.
@@ -61,7 +65,11 @@ class PiWindow(object):
         pygame.display.set_caption(title)
         self.is_fullscreen = False
         self.display_size = (info.current_w, info.current_h)
-        self.surface = pygame.display.set_mode(self.__size, pygame.RESIZABLE)
+        if self.is_kiosk():
+            # No window manager: the screen is drawn directly, always in full screen
+            self.toggle_fullscreen_surface()
+        else:
+            self.surface = pygame.display.set_mode(self.__size, pygame.RESIZABLE)
 
         self._buffered_images = {}
         self._current_background = None
@@ -371,19 +379,37 @@ class PiWindow(object):
                 self._update_foreground(*self._current_foreground)
             pygame.display.update()
 
+    @staticmethod
+    def is_kiosk():
+        """Return True if pygame draws directly on the screen, without
+        desktop (kiosk mode): there is no window to resize then.
+        """
+        return pygame.display.get_driver() in KIOSK_VIDEO_DRIVERS
+
+    def toggle_fullscreen_surface(self):
+        """Create the full screen surface with an invisible cursor.
+        """
+        self.is_fullscreen = True  # Set before resize
+        # Make an invisible cursor (don't use pygame.mouse.set_visible(False) because
+        # the mouse event will always return the window bottom-right coordinate)
+        try:
+            pygame.mouse.set_cursor((8, 8), (0, 0), (0, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 0))
+        except pygame.error:
+            # Some drivers without desktop have no cursor at all
+            pygame.mouse.set_visible(False)
+        self.surface = pygame.display.set_mode(self.display_size, pygame.FULLSCREEN)
+
     def toggle_fullscreen(self):
         """Set window to full screen or initial size.
         """
+        if self.is_kiosk():
+            return  # Always in full screen without desktop
         if self.is_fullscreen:
             self.is_fullscreen = False  # Set before resize
             pygame.mouse.set_cursor(*self._cursor)
             self.surface = pygame.display.set_mode(self.__size, pygame.RESIZABLE)
         else:
-            self.is_fullscreen = True  # Set before resize
-            # Make an invisible cursor (don't use pygame.mouse.set_visible(False) because
-            # the mouse event will always return the window bottom-right coordinate)
-            pygame.mouse.set_cursor((8, 8), (0, 0), (0, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 0))
-            self.surface = pygame.display.set_mode(self.display_size, pygame.FULLSCREEN)
+            self.toggle_fullscreen_surface()
 
         self.update()
 
