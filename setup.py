@@ -74,6 +74,7 @@ def main():
             'pygame-menu>=4.0,<5',
             'pygame-vkeyboard>=2.0.8',
             'psutil>=5.5.1',
+            'segno>=1.5',
             'pluggy>=0.13.1',
             'gpiozero>=1.5.1',
             # RPi.GPIO backend for gpiozero (not always installed by default)

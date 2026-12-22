@@ -134,3 +134,19 @@ def test_theboex_falls_back_to_default_views(theboex_win):
 def test_unknown_theme(init):
     with pytest.raises(ValueError):
         WIN.set_theme('rainbow')
+
+
+def test_qrcode_default_theme(init):
+    loop(WIN.show_qrcode, 'https://s.theboex.de/abc')
+
+
+def test_qrcode_theboex_keeps_one_view_in_cache(theboex_win):
+    for token in ('a', 'b', 'c'):
+        theboex_win.show_qrcode('https://s.theboex.de/' + token)
+    keys = [key for key in theboex_win._buffered_images
+            if isinstance(key, str) and key.startswith('QrCodeBackground(')]
+    assert keys == ['QrCodeBackground(https://s.theboex.de/c)']
+
+
+def test_theboex_capture_view(theboex_win):
+    theboex_win.set_capture_number(1, 3)

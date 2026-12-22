@@ -5,6 +5,7 @@ import pygame
 import pibooth
 from pibooth import camera
 from pibooth.utils import LOGGER
+from pibooth.view.window import THEMES
 
 
 class CameraPlugin(object):
@@ -36,6 +37,10 @@ class CameraPlugin(object):
                        cfg.getfloat('CAMERA', 'lens_position'))
         if hasattr(cam, 'preview_threaded'):
             cam.preview_threaded = cfg.getboolean('CAMERA', 'preview_threaded')
+        theme = THEMES.get(cfg.get('WINDOW', 'theme'), (None,))[0]
+        if hasattr(theme, 'YELLOW') and hasattr(cam, 'overlay_color'):
+            cam.overlay_color = theme.YELLOW  # Countdown in the color of the theme
+            cam.overlay_alpha = 230
         outcome.force_result(cam)
 
     @pibooth.hookimpl

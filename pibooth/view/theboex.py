@@ -9,6 +9,7 @@ variant (black and lemon yellow, polaroids, pill buttons). The variants
 'box' and 'comic' are in ``theboex_box`` and ``theboex_comic``.
 """
 
+import io
 import math
 import random
 import pygame
@@ -155,6 +156,19 @@ def pill(size, fill, text, text_color, border=None, angle=0):
     label = text_surface(text.upper(), (size[0] - size[1], int(size[1] * 0.62)), text_color)
     surface.blit(label, label.get_rect(center=surface.get_rect().center))
     return pygame.transform.rotozoom(surface, angle, 1) if angle else surface
+
+
+def qrcode_surface(data, size, dark=BLACK, light=WHITE):
+    """Return a square surface (at most ``size`` px) with the QR code of the
+    given data.
+    """
+    import segno  # pylint: disable=import-outside-toplevel
+    qr = segno.make(data, error='m')
+    modules = qr.symbol_size(border=2)[0]
+    buf = io.BytesIO()
+    qr.save(buf, kind='png', scale=max(1, size // modules), border=2, dark=dark, light=light)
+    buf.seek(0)
+    return pygame.image.load(buf, 'qrcode.png')
 
 
 def camera_icon(size, color, hole):
@@ -334,6 +348,59 @@ class FinishedBackground(TheBoexBackground):
         self.add(polaroid((int(width * 0.24), int(width * 0.2)), -8), center=(int(width * 0.83), int(height * 0.7)))
         text = sticker_text((self._text or '').upper(), (int(width * 0.6), int(height * 0.5)), BLACK, max_chars=10)
         self.add(text, midleft=(self.margin, height // 2))
+        self.build_wordmark()
+
+
+class CaptureBackground(TheBoexBackground):
+
+    """Background of the preview and countdown: two big arrows pointing up at
+    the lens above the screen, on each side of the preview.
+    """
+
+    def __init__(self):
+        TheBoexBackground.__init__(self, "capture")
+
+    def build(self):
+        width, height = self._rect.size
+        arrow = arrow_up((int(width * 0.11), int(height * 0.34)), LEMON)
+        self.add(arrow, midbottom=(int(width * 0.09), int(height * 0.62)))
+        self.add(arrow, midbottom=(int(width * 0.91), int(height * 0.62)))
+        self.build_wordmark()
+
+
+class QrCodeBackground(TheBoexBackground):
+
+    """'Your pictures on your phone' view: yellow ground, black headline, the
+    QR code on a white tilted card (the code itself is drawn by the window).
+    """
+
+    ground = LEMON
+    wordmark_color = BLACK
+
+    def __init__(self, data):
+        TheBoexBackground.__init__(self, "qrcode")
+        self.data = data
+
+    def __str__(self):
+        return "{}({})".format(self.__class__.__name__, self.data)
+
+    def build(self):
+        width, height = self._rect.size
+        text_w = int(width * 0.5) - 2 * self.margin
+        lines = wrap((self._text or '').upper(), 14)
+        line_h = int(height * 0.5 / max(2, len(lines)))
+        pg_font = fonts.get_pygame_font(max(lines, key=len), fonts.get_filename(FONT), text_w, line_h)
+        for i, line in enumerate(lines):
+            self.add(pg_font.render(line, True, BLACK), topleft=(self.margin, int(height * 0.2) + i * line_h))
+        hint = get_translated_text('qrcode_hint') or ''
+        if hint:
+            self.add(sticker_text(hint, (text_w, int(height * 0.14)), BLACK, max_chars=24),
+                     topleft=(self.margin, int(height * 0.74)))
+        card = pygame.Surface((int(height * 0.72), int(height * 0.72)), pygame.SRCALPHA)
+        pygame.draw.rect(card, WHITE, card.get_rect(), border_radius=int(height * 0.04))
+        code = qrcode_surface(self.data, int(height * 0.6))
+        card.blit(code, code.get_rect(center=card.get_rect().center))
+        self.add(pygame.transform.rotozoom(card, 3, 1), center=(int(width * 0.75), int(height * 0.52)))
         self.build_wordmark()
 
 

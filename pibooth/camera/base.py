@@ -25,6 +25,9 @@ class BaseCamera(object):
         self.preview_flip, self.capture_flip = (False, False)
         self.autofocus = 'continuous'
         self.lens_position = 0.0
+        # Look of the countdown and texts drawn over the preview (set by the theme)
+        self.overlay_color = (255, 255, 255)
+        self.overlay_alpha = None  # None: the alpha given by the caller
 
     def initialize(self, iso, resolution, rotation=0, flip=False, delete_internal_memory=False,
                    autofocus='continuous', lens_position=0.0):
@@ -97,7 +100,9 @@ class BaseCamera(object):
         left, top, right, bottom = draw.textbbox((0, 0), text, font=font)
 
         position = ((size[0] - (right - left)) // 2 - left, (size[1] - (bottom - top)) // 2 - top)
-        draw.text(position, text, (255, 255, 255, alpha), font=font)
+        if self.overlay_alpha is not None:
+            alpha = self.overlay_alpha
+        draw.text(position, text, tuple(self.overlay_color) + (alpha,), font=font)
         return image
 
     def preview(self, window, flip=True):

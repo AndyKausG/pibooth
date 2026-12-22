@@ -737,6 +737,37 @@ class FinishedWithImageBackground(FinishedBackground):
                 self._outlines.append((self._make_outlines(right_rect.size), right_rect.topleft))
 
 
+class QrCodeBackground(Background):
+
+    """View showing the QR code giving access to the pictures of the session.
+    """
+
+    def __init__(self, data):
+        Background.__init__(self, "qrcode")
+        self.data = data
+        self.code = None
+        self.code_pos = None
+
+    def __str__(self):
+        return "{}({})".format(self.__class__.__name__, self.data)
+
+    def resize(self, screen):
+        Background.resize(self, screen)
+        if self._need_update:
+            # pylint: disable=import-outside-toplevel
+            from pibooth.view.theboex import qrcode_surface
+            self.code = qrcode_surface(self.data, int(self._rect.height * 0.7))
+            self.code_pos = self.code.get_rect(center=(int(self._rect.width * 0.72), self._rect.centery))
+
+    def resize_texts(self):
+        rect = pygame.Rect(self._text_border, self._text_border, self._rect.width * 0.45, self._rect.height * 0.6)
+        Background.resize_texts(self, rect)
+
+    def paint(self, screen):
+        Background.paint(self, screen)
+        screen.blit(self.code, self.code_pos)
+
+
 class OopsBackground(Background):
 
     def __init__(self):

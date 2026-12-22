@@ -307,6 +307,19 @@ class PiWindow(object):
         self._capture_number = (0, self._capture_number[1])
         self._update_background(self.views.AnotherBackground(self.arrow_location, self.arrow_offset))
 
+    def show_qrcode(self, data):
+        """Show the QR code giving access to the pictures of the session.
+
+        :param data: data encoded in the QR code (an URL)
+        :type data: str
+        """
+        self._capture_number = (0, self._capture_number[1])
+        # One view per URL: forget the previous ones, they are never shown again
+        for key in [key for key in self._buffered_images
+                    if isinstance(key, str) and key.startswith('QrCodeBackground(')]:
+            del self._buffered_images[key]
+        self._update_background(self.views.QrCodeBackground(data))
+
     def show_image(self, pil_image=None, pos=CENTER):
         """Show PIL image as it (no resize).
         """
