@@ -49,10 +49,10 @@ class CameraPlugin(object):
         app.camera.drop_captures()  # Flush previous captures
 
     @pibooth.hookimpl
-    def state_wait_enter(self, app):
+    def state_wait_enter(self, cfg, app):
         app.capture_date = None
-        if len(app.capture_choices) > 1:
-            app.capture_nbr = None
+        if cfg.getboolean('PICTURE', 'session_mode') or len(app.capture_choices) > 1:
+            app.capture_nbr = None  # Known when the guests have chosen / when the session ends
         else:
             app.capture_nbr = app.capture_choices[0]
 
@@ -91,6 +91,9 @@ class CameraPlugin(object):
         if not isinstance(effects, (list, tuple)):
             # Same effect for all captures
             effect = effects
+        elif cfg.getboolean('PICTURE', 'session_mode'):
+            # Unknown number of captures: cycle through the effects
+            effect = effects[self.count % len(effects)]
         elif len(effects) >= app.capture_nbr:
             # Take the effect corresponding to the current capture
             effect = effects[self.count]

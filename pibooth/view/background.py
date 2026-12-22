@@ -465,6 +465,62 @@ class CaptureBackground(Background):
         screen.blit(self.right_people, self.right_people_pos)
 
 
+class AnotherBackground(Background):
+
+    """Ask the guests whether they want another capture (session mode).
+    The left choice ('yes') is linked to the capture button, the right one
+    ('no') to the printer button, as for the layout choice.
+    """
+
+    def __init__(self, arrow_location=ARROW_BOTTOM, arrow_offset=0):
+        Background.__init__(self, "another")
+        self.arrow_location = arrow_location
+        self.arrow_offset = arrow_offset
+        self.left_arrow = None
+        self.left_arrow_pos = None
+        self.right_arrow = None
+        self.right_arrow_pos = None
+
+    def resize(self, screen):
+        Background.resize(self, screen)
+        if self._need_update and self.arrow_location in [ARROW_TOP, ARROW_BOTTOM]:
+            size = (self._rect.width * 0.1, self._rect.height * 0.2)
+            vflip = self.arrow_location == ARROW_TOP
+            self.left_arrow = pictures.get_pygame_image("arrow.png", size, vflip=vflip,
+                                                        color=self._text_color)
+            self.right_arrow = pictures.get_pygame_image("arrow.png", size, hflip=True,
+                                                         vflip=vflip, color=self._text_color)
+            if self.arrow_location == ARROW_TOP:
+                y = self._rect.top + 5
+            else:
+                y = self._rect.bottom - self.left_arrow.get_rect().height - 5
+            width = self.left_arrow.get_rect().width
+            self.left_arrow_pos = (self._rect.left + self._rect.width // 4 - width // 2 - self.arrow_offset, y)
+            self.right_arrow_pos = (self._rect.left + 3 * self._rect.width // 4 - width // 2 + self.arrow_offset, y)
+
+    def resize_texts(self):
+        """Update text surfaces.
+        """
+        top = self._rect.height * 0.2 if self.arrow_location == ARROW_TOP else 0
+        rect = pygame.Rect(self._text_border, top + self._text_border,
+                           self._rect.width - 2 * self._text_border, self._rect.height * 0.35)
+        Background.resize_texts(self, rect)
+
+        half = self._rect.width // 2
+        for text, left in ((get_translated_text('another_yes'), 0),
+                           (get_translated_text('another_no'), half)):
+            if text:
+                rect = pygame.Rect(left + 2 * self._text_border, top + self._rect.height * 0.4,
+                                   half - 4 * self._text_border, self._rect.height * 0.3)
+                self._write_text(text, rect)
+
+    def paint(self, screen):
+        Background.paint(self, screen)
+        if self.arrow_location in [ARROW_TOP, ARROW_BOTTOM]:
+            screen.blit(self.left_arrow, self.left_arrow_pos)
+            screen.blit(self.right_arrow, self.right_arrow_pos)
+
+
 class ProcessingBackground(Background):
 
     def __init__(self):

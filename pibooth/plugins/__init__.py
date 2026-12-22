@@ -9,6 +9,7 @@ from pibooth.plugins.camera_plugin import CameraPlugin
 from pibooth.plugins.lights_plugin import LightsPlugin
 from pibooth.plugins.picture_plugin import PicturePlugin
 from pibooth.plugins.printer_plugin import PrinterPlugin
+from pibooth.plugins.session_plugin import SessionPlugin
 from pibooth.plugins.view_plugin import ViewPlugin
 
 
@@ -72,7 +73,8 @@ class PiPluginManager(pluggy.PluginManager):
                     ViewPlugin(self),
                     PrinterPlugin(self),
                     PicturePlugin(self),
-                    CameraPlugin(self)]  # First called
+                    CameraPlugin(self),
+                    SessionPlugin(self)]  # First called
 
         for plugin in plugins:
             self.register(plugin, name=getattr(plugin, 'name', None))

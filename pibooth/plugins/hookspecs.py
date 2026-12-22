@@ -83,6 +83,27 @@ def pibooth_cleanup(app):
     """
 
 
+@hookspec
+def pibooth_session_open(cfg, app):
+    """Actions performed when a new shooting session starts (just before the
+    first capture). The session is available as ``app.session``.
+
+    :param cfg: application configuration
+    :param app: application instance
+    """
+
+
+@hookspec
+def pibooth_session_close(cfg, app):
+    """Actions performed when the shooting session ends: the final picture is
+    built and saved, or an error occurred (``app.session.aborted`` is True).
+    The session is available as ``app.session``.
+
+    :param cfg: application configuration
+    :param app: application instance
+    """
+
+
 # --- FailSafe State -----------------------------------------------------------
 
 
@@ -364,6 +385,55 @@ def state_capture_validate(cfg, app, win, events):
 @hookspec
 def state_capture_exit(cfg, app, win):
     """Actions performed when application exit Capture state.
+
+    :param cfg: application configuration
+    :param app: application instance
+    :param win: graphical window instance
+    """
+
+
+# --- Another State ------------------------------------------------------------
+
+
+@hookspec
+def state_another_enter(cfg, app, win):
+    """Actions performed when application enter in Another state (session
+    mode only: the guests decide to take another capture or not).
+
+    :param cfg: application configuration
+    :param app: application instance
+    :param win: graphical window instance
+    """
+
+
+@hookspec
+def state_another_do(cfg, app, win, events):
+    """Actions performed when application is in Another state.
+    This hook is called in a loop until the application can switch
+    to the next state.
+
+    :param cfg: application configuration
+    :param app: application instance
+    :param win: graphical window instance
+    :param events: pygame events generated since last call
+    """
+
+
+@hookspec(firstresult=True)
+def state_another_validate(cfg, app, win, events):
+    """Return the next state name if application can switch to it
+    else return None.
+
+    :param cfg: application configuration
+    :param app: application instance
+    :param win: graphical window instance
+    :param events: pygame events generated since last call
+    """
+
+
+@hookspec
+def state_another_exit(cfg, app, win):
+    """Actions performed when application exit Another state.
 
     :param cfg: application configuration
     :param app: application instance

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import pygame
 import pibooth
 from pibooth.utils import LOGGER, get_crash_message, PoolingTimer
 
@@ -23,6 +24,8 @@ class ViewPlugin(object):
         self.choose_timer = PoolingTimer(30)
         # Seconds to display the selected layout
         self.layout_timer = PoolingTimer(4)
+        # Seconds to wait for an answer to 'another one?' (session mode)
+        self.another_timer = PoolingTimer(15)
         # Seconds to display the selected layout
         self.print_view_timer = PoolingTimer(0)
         # Seconds to display the selected layout
@@ -77,6 +80,8 @@ class ViewPlugin(object):
     @pibooth.hookimpl
     def state_wait_validate(self, cfg, app, events):
         if app.find_capture_event(events):
+            if cfg.getboolean('PICTURE', 'session_mode'):
+                return 'preview'
             if len(app.capture_choices) > 1:
                 return 'choose'
             if cfg.getfloat('WINDOW', 'chosen_delay') > 0:
@@ -119,24 +124,58 @@ class ViewPlugin(object):
         if self.layout_timer.is_timeout():
             return 'preview'
 
+    @staticmethod
+    def _show_capture_number(cfg, app, win, count):
+        if cfg.getboolean('PICTURE', 'session_mode'):
+            # No known total: one filled dot per capture of the session
+            win.set_capture_number(count, count)
+        else:
+            win.set_capture_number(count, app.capture_nbr)
+
     @pibooth.hookimpl
-    def state_preview_enter(self, app, win):
+    def state_preview_enter(self, cfg, app, win):
         self.count += 1
-        win.set_capture_number(self.count, app.capture_nbr)
+        self._show_capture_number(cfg, app, win, self.count)
 
     @pibooth.hookimpl
     def state_preview_validate(self):
         return 'capture'
 
     @pibooth.hookimpl
-    def state_capture_do(self, app, win):
-        win.set_capture_number(self.count, app.capture_nbr)
+    def state_capture_do(self, cfg, app, win):
+        self._show_capture_number(cfg, app, win, self.count)
 
     @pibooth.hookimpl
-    def state_capture_validate(self, app):
+    def state_capture_validate(self, cfg, app):
+        if cfg.getboolean('PICTURE', 'session_mode'):
+            # The session plugin counts the capture on exit of this state
+            if app.session.max_captures is not None and self.count >= app.session.max_captures:
+                LOGGER.info("Session full (%s captures)", self.count)
+                return 'processing'
+            return 'another'
         if self.count >= app.capture_nbr:
             return 'processing'
         return 'preview'
+
+    @pibooth.hookimpl
+    def state_another_enter(self, cfg, app, win):
+        LOGGER.info("Ask for another capture (%s taken)", app.session.captures_count)
+        win.show_another()
+        # Reset timeout in case of settings changed
+        self.another_timer.timeout = cfg.getfloat('WINDOW', 'another_delay')
+        self.another_timer.start()
+
+    @pibooth.hookimpl
+    def state_another_validate(self, app, events):
+        event = app.find_choice_event(events)
+        if event and event.key == pygame.K_LEFT:
+            return 'preview'
+        if event and event.key == pygame.K_RIGHT:
+            return 'processing'
+        if self.another_timer.is_timeout():
+            # Nobody answers: the guests have left, never continue their session
+            LOGGER.info("No answer, close the session")
+            return 'processing'
 
     @pibooth.hookimpl
     def state_processing_enter(self, win):

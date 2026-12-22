@@ -266,6 +266,12 @@ class PiWindow(object):
         else:
             self._update_background(background.ChosenBackground(choices, selected))
 
+    def show_another(self):
+        """Show the 'another capture?' view (session mode).
+        """
+        self._capture_number = (0, self._capture_number[1])
+        self._update_background(background.AnotherBackground(self.arrow_location, self.arrow_offset))
+
     def show_image(self, pil_image=None, pos=CENTER):
         """Show PIL image as it (no resize).
         """

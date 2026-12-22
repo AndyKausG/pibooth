@@ -52,6 +52,8 @@ class PiApplication(object):
     :type capture_nbr: int
     :attr capture_date: date (%Y-%m-%d-%H-%M-%S) of the first capture of the current sequence
     :type capture_date: str
+    :attr session: current (or last) shooting session, ``None`` before the first capture
+    :type session: :py:class:`pibooth.session.Session`
     :attr capture_choices: possible choices of captures numbers.
     :type capture_choices: tuple
     :attr previous_picture: picture generated during last sequence
@@ -111,6 +113,7 @@ class PiApplication(object):
         self._machine.add_state('chosen')
         self._machine.add_state('preview')
         self._machine.add_state('capture')
+        self._machine.add_state('another')
         self._machine.add_state('processing')
         self._machine.add_state('print')
         self._machine.add_state('finish')
@@ -124,6 +127,7 @@ class PiApplication(object):
         self.previous_picture = None
         self.previous_animated = None
         self.previous_picture_file = None
+        self.session = None
 
         self.count = Counters(self._config.join_path("counters.json"),
                               taken=0, printed=0, forgotten=0,

@@ -57,6 +57,15 @@ def test_choice_selected(init, selected):
     loop(WIN.show_choice, (0, 0), selected)
 
 
+@pytest.mark.parametrize('arrows', ['bottom', 'top', 'hidden', 'touchscreen'])
+def test_another(init, arrows):
+    WIN.arrow_location = arrows
+    try:
+        loop(WIN.show_another)
+    finally:
+        WIN.arrow_location = 'bottom'
+
+
 def test_preview(init):
     loop(WIN.set_capture_number, 3, 5)
 

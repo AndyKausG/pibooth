@@ -40,10 +40,19 @@ The following states are defined:
  - ``chosen``     : confirm the number of captures
  - ``preview``    : show preview and countdown
  - ``capture``    : take a capture
+ - ``another``    : ask for another capture (session mode only)
  - ``processing`` : build the final picture
  - ``print``      : show preview and ask for printing
  - ``finish``     : thank before going back to wait state
  - ``failsafe``   : oops message when an exception occurs
+
+In session mode (``[PICTURE][session_mode] = True``), the ``choose`` and
+``chosen`` states are skipped: ``preview`` and ``capture`` are repeated until
+the guests answer *no* in the ``another`` state, the waiting time elapses or
+``[PICTURE][session_max_captures]`` is reached. All the captures of the session
+are saved, at most 4 of them (spread over the session) are assembled in the
+final picture. The ``pibooth_session_open`` and ``pibooth_session_close`` hooks
+are called at the start and at the end of each session, in both modes.
 
 .. _state_sequence_details:
 
