@@ -3,6 +3,7 @@
 """Pibooth config menu.
 """
 
+import subprocess
 import pygame
 import pygame_menu as pgm
 import pygame_vkeyboard as vkb
@@ -127,8 +128,23 @@ class PiConfigMenu(object):
             submenu = self._build_submenu(name)
             if len(submenu._widgets) > 2:
                 self._main_menu.add.button(submenu.get_title(), submenu)
+        self._main_menu.add.button('Shutdown', self._build_submenu_shutdown())
         self._main_menu.add.button('Exit', self._on_exit)
         self._main_menu.add.vertical_margin(20)
+
+    def _build_submenu_shutdown(self):
+        """Ask a confirmation before switching off the computer: a wrong
+        touch shall not end the event.
+        """
+        menu = pgm.Menu(title="Shutdown",
+                        width=self.size[0],
+                        height=self.size[1],
+                        theme=SUBTHEME2_DARK,
+                        touchscreen=True)
+        menu.add.label("Switch off the photobooth?")
+        menu.add.vertical_margin(40)
+        menu.add.button("Yes, shut down", self._on_shutdown)
+        return menu
 
     def _build_submenu(self, section):
         """Build sub-menu"""
@@ -354,6 +370,21 @@ class PiConfigMenu(object):
         if self._close_callback:
             self._close_callback()
 
+    def _on_shutdown(self):
+        """Called when the computer is switched off by menu.
+        """
+        self._on_close()  # Save the configuration
+        LOGGER.info("Shutdown requested from the settings menu")
+        # 'systemctl poweroff' is allowed to the user of the local session by
+        # polkit, 'sudo' is the fallback for a session started otherwise
+        for command in (['systemctl', 'poweroff'], ['sudo', '-n', 'shutdown', '-h', 'now']):
+            try:
+                if subprocess.run(command, check=False, timeout=30).returncode == 0:
+                    return
+            except (OSError, subprocess.SubprocessError) as ex:
+                LOGGER.debug("Shutdown with '%s' failed: %s", ' '.join(command), ex)
+        LOGGER.error("The computer can not be switched off: no permission to shut it down")
+
     def _on_exit(self):
         """Called when the application is exited by menu.
         """
@@ -366,6 +397,12 @@ class PiConfigMenu(object):
         # Without auto-repeat, a long press has no effect on the values
         pygame.key.set_repeat(400, 60)
         self._main_menu.enable()
+
+    def close(self):
+        """Close the menu (saving the changes).
+        """
+        if self.is_shown():
+            self._on_close()
 
     def is_shown(self):
         """Return True if the menu is shown.

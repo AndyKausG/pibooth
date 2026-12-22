@@ -359,3 +359,38 @@ def test_the_keyboard_survives_a_touch_in_a_window(menu):
 
     assert menu._keyboard.is_enabled(), "Touching the keyboard closed it"
     assert menu._keyboard.input.text == 'a'
+
+
+def test_close_by_program(menu):
+    menu.close()
+    assert not menu.is_shown()
+    menu.close()  # Already closed: nothing happens
+
+
+def test_shutdown_asks_a_confirmation(menu):
+    assert 'Shutdown' in button_titles(menu._main_menu)
+    submenu = [widget for widget in menu._main_menu.get_widgets()
+               if isinstance(widget, pgm.widgets.Button) and widget.get_title() == 'Shutdown'][0]
+    assert submenu is not None
+    assert button_titles(menu._build_submenu_shutdown()) == ['Yes, shut down']
+
+
+@pytest.mark.parametrize('returncodes, expected', [((0,), [['systemctl', 'poweroff']]),
+                                                   ((1, 0), [['systemctl', 'poweroff'],
+                                                             ['sudo', '-n', 'shutdown', '-h', 'now']])])
+def test_shutdown_command(menu, monkeypatch, returncodes, expected):
+    calls = []
+
+    class Result:
+        def __init__(self, code):
+            self.returncode = code
+
+    def run(command, **kwargs):
+        calls.append(command)
+        return Result(returncodes[len(calls) - 1])
+
+    from pibooth.config import menu as menu_module
+    monkeypatch.setattr(menu_module.subprocess, 'run', run)
+    menu._on_shutdown()
+    assert calls == expected
+    assert not menu.is_shown()

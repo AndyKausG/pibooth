@@ -26,6 +26,7 @@ from pibooth.utils import (LOGGER, PoolingTimer, configure_logging, get_crash_me
 from pibooth.states import StateMachine
 from pibooth.plugins import create_plugin_manager
 from pibooth.view import PiWindow
+from pibooth.view.pinpad import PinPad, GRANTED, CANCELLED
 from pibooth.config import PiConfigParser, PiConfigMenu
 from pibooth.printer import PRINTER_TASKS_UPDATED, Printer
 
@@ -41,6 +42,10 @@ except BadPinFactory:
 
 
 BUTTONDOWN = pygame.USEREVENT + 1
+
+# Events showing that someone is in front of the box
+USER_INPUT_EVENTS = (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP, pygame.MOUSEMOTION,
+                     pygame.FINGERDOWN, pygame.FINGERUP, pygame.FINGERMOTION, pygame.MOUSEWHEEL, BUTTONDOWN)
 
 
 class PiApplication(object):
@@ -102,6 +107,8 @@ class PiApplication(object):
                                     text_color=init_text_color, debug=init_debug)
 
         self._menu = None
+        self._pinpad = None
+        self._menu_idle_timer = PoolingTimer(0, False)
         self._multipress_timer = PoolingTimer(config.getfloat('CONTROLS', 'multi_press_delay'), False)
         self._fingerdown_events = []
         self._escape_held = False
@@ -252,6 +259,15 @@ class PiApplication(object):
                 LOGGER.debug("BUTTONDOWN: generate PRINTER event")
             pygame.event.post(event)
 
+    def _open_menu(self):
+        """Show the settings menu (the state machine is paused meanwhile).
+        """
+        self._menu = PiConfigMenu(self._pm, self._config, self, self._window)
+        self._menu.show()
+        self._menu_idle_timer.timeout = self._config.getfloat('GENERAL', 'menu_timeout')
+        self._menu_idle_timer.start()
+        self.leds.blink(on_time=0.1, off_time=1)
+
     @property
     def picture_filename(self):
         """Return the final picture file name.
@@ -398,14 +414,33 @@ class PiApplication(object):
                 if event:
                     self._window.resize(event.size)
 
-                if not self._menu and self.find_settings_event(events):
+                if not self._menu and not self._pinpad and self.find_settings_event(events):
                     self.camera.stop_preview()
                     self.leds.off()
-                    self._menu = PiConfigMenu(self._pm, self._config, self, self._window)
-                    self._menu.show()
-                    self.leds.blink(on_time=0.1, off_time=1)
+                    pin = self._config.get('GENERAL', 'menu_pin').strip().strip('"\'')
+                    if pin:
+                        self._pinpad = PinPad(self._window, pin)
+                        self._pinpad.draw()
+                    else:
+                        self._open_menu()
+                elif self._pinpad:
+                    result = self._pinpad.process(events)
+                    if result == GRANTED:
+                        self._pinpad = None
+                        self._open_menu()
+                    elif result == CANCELLED:
+                        self._pinpad = None
+                        self._initialize()
+                        self._machine.set_state('wait')
                 elif self._menu and self._menu.is_shown():
-                    self._menu.process(events)
+                    if any(event.type in USER_INPUT_EVENTS for event in events):
+                        self._menu_idle_timer.start()
+                    if self._menu_idle_timer.timeout and self._menu_idle_timer.is_timeout():
+                        LOGGER.info("Settings menu closed after %s seconds without input",
+                                    self._menu_idle_timer.timeout)
+                        self._menu.close()
+                    else:
+                        self._menu.process(events)
                 elif self._menu and not self._menu.is_shown():
                     self.leds.off()
                     self._initialize()

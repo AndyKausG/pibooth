@@ -33,6 +33,8 @@ DEFAULT = {
         'print_forget': "Por favor\nremova\nesta foto",
         'finished': "Obrigado!",
         'oops': "Opa! Ocorreu um erro.",
+        'pin': "Digite o PIN",
+        'pin_wrong': "PIN incorreto",
     },
     'de': {
         'intro': "Foto aufnehmen",
@@ -52,6 +54,8 @@ DEFAULT = {
         'print_forget': "Dieses Foto\nbitte löschen",
         'finished': "Danke",
         'oops': "Ups! Etwas ist schiefgelaufen",
+        'pin': "PIN eingeben",
+        'pin_wrong': "Falsche PIN",
     },
     'dk': {
         'intro': "Tag et foto",
@@ -71,6 +75,8 @@ DEFAULT = {
         'print_forget': "Venligst\nglem dette\nfoto",
         'finished': "Tak",
         'oops': "Ups! Noget gik galt",
+        'pin': "Indtast PIN",
+        'pin_wrong': "Forkert PIN",
     },
     'en': {
         'intro': "Take a photo",
@@ -90,6 +96,8 @@ DEFAULT = {
         'print_forget': "Please\nforget this\nphoto",
         'finished': "Thanks",
         'oops': "Oops something went wrong",
+        'pin': "Enter the PIN",
+        'pin_wrong': "Wrong PIN",
     },
     'es': {
         'intro': "Sacate Una Foto",
@@ -109,6 +117,8 @@ DEFAULT = {
         'print_forget': "Por favor\nolvida\nesta foto",
         'finished': "Gracias",
         'oops': "Maldición! Algo salió mal",
+        'pin': "Introduce el PIN",
+        'pin_wrong': "PIN incorrecto",
     },
     'fr': {
         'intro': "Faire une photo",
@@ -128,6 +138,8 @@ DEFAULT = {
         'print_forget': "Oublie\ncette photo\ns'il te plait",
         'finished': "Merci",
         'oops': "Oups quelque chose s'est mal passé",
+        'pin': "Entrez le code",
+        'pin_wrong': "Code incorrect",
     },
     'hu': {
         'intro': "Akarsz egy képet",
@@ -147,6 +159,8 @@ DEFAULT = {
         'print_forget': "Kérjük,\nfelejtsd el ezt\na képet",
         'finished': "Köszi",
         'oops': "Sajnos valami hiba történt",
+        'pin': "Add meg a PIN-t",
+        'pin_wrong': "Hibás PIN",
     },
     'it': {
         'intro': "Scatta una foto",
@@ -166,6 +180,8 @@ DEFAULT = {
         'print_forget': "Per favore\nignora questa\nfoto",
         'finished': "Grazie",
         'oops': "Oops qualcosa è andato storto",
+        'pin': "Inserisci il PIN",
+        'pin_wrong': "PIN errato",
     },
     'nl': {
         'intro': "Neem een foto",
@@ -185,6 +201,8 @@ DEFAULT = {
         'print_forget': "Vergeet\ndeze foto\nalstublieft",
         'finished': "Bedankt",
         'oops': "Oeps er ging iets mis",
+        'pin': "Voer de pincode in",
+        'pin_wrong': "Onjuiste pincode",
     },
     'no': {
         'intro': "Ta et bilde",
@@ -204,6 +222,8 @@ DEFAULT = {
         'print_forget': "Glem\ndette\nbildet",
         'finished': "Takk",
         'oops': "Ops, noe gikk galt",
+        'pin': "Skriv inn PIN",
+        'pin_wrong': "Feil PIN",
     },
     'pt': {
         'intro': "Tira uma foto",
@@ -223,6 +243,8 @@ DEFAULT = {
         'print_forget': "Por favor\nesqueçe-te\ndesta foto",
         'finished': "Obrigado!",
         'oops': "Oops, ocorreu um erro.",
+        'pin': "Introduza o PIN",
+        'pin_wrong': "PIN incorreto",
     },
     'se': {
         'intro': "Ta en bild",
@@ -242,6 +264,8 @@ DEFAULT = {
         'print_forget': "Glöm\nden här\nbilden",
         'finished': "Tack",
         'oops': "Oops, nånting blev fel",
+        'pin': "Ange PIN",
+        'pin_wrong': "Fel PIN",
     },
 }
 
