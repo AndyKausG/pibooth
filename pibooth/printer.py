@@ -16,6 +16,7 @@ import pygame
 from PIL import Image
 from pibooth.utils import LOGGER
 from pibooth.pictures import get_picture_factory
+from pibooth.layouts import tone
 
 
 PRINTER_TASKS_UPDATED = pygame.USEREVENT + 2
@@ -98,8 +99,11 @@ class Printer(object):
             return True
         return self.count.printed < self.max_pages
 
-    def print_file(self, filename, copies=1):
+    def print_file(self, filename, copies=1, adjust=None):
         """Send a file to the CUPS server to the default printer.
+
+        :param adjust: (gamma, saturation, sharpen) applied to the printed
+                       file only (see ``pibooth.layouts.tone.print_adjust``)
         """
         if not self.name:
             raise EnvironmentError("No printer found (check config file or CUPS config)")
@@ -111,6 +115,14 @@ class Printer(object):
                                                       event.CUPS_EVT_JOB_STOPPED,
                                                       event.CUPS_EVT_PRINTER_STATE_CHANGED,
                                                       event.CUPS_EVT_PRINTER_STOPPED])
+
+        if adjust and tuple(adjust) != (1.0, 1.0, 0.0):
+            with tempfile.NamedTemporaryFile(suffix=osp.basename(filename)) as fp:
+                with Image.open(filename) as picture:
+                    tone.print_adjust(picture, *adjust).save(fp.name, 'JPEG', quality=95,
+                                                             dpi=picture.info.get('dpi', (300, 300)))
+                self.print_file(fp.name, copies)
+            return
 
         if copies > 1:
             with tempfile.NamedTemporaryFile(suffix=osp.basename(filename)) as fp:

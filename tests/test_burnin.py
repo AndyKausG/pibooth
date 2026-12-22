@@ -139,3 +139,12 @@ def test_layout_templates_end_to_end(tmpdir):
     from PIL import Image as PilImage
     with PilImage.open(str(pictures[0])) as image:
         assert image.size == (1181, 1748)
+
+
+def test_print_test_sheet(tmpdir):
+    from pibooth.booth import print_test_sheet
+    app, burnin, camera = run_burnin(tmpdir, 1)
+    filename = print_test_sheet(app._config)
+    from PIL import Image as PilImage
+    with PilImage.open(filename) as image:
+        assert image.size == (1181, 1748)

@@ -10,6 +10,7 @@ from pibooth.pictures import get_picture_factory
 from pibooth.pictures.pool import PicturesFactoryPool
 from pibooth.session import pick_captures
 from pibooth import layouts
+from pibooth.layouts import faces, tone
 
 
 class PicturePlugin(object):
@@ -155,6 +156,21 @@ class PicturePlugin(object):
             app.capture_nbr = len(assembled)
         else:
             assembled = captures
+
+        app.dark_captures = 0
+        if cfg.getboolean('PICTURE', 'skip_dark_captures'):
+            good = [capture for capture in assembled if not tone.is_dark(capture)]
+            if not good:
+                LOGGER.warning("All captures are dark (flash not fired?)")
+            elif len(good) < len(assembled):
+                app.dark_captures = len(assembled) - len(good)
+                LOGGER.warning("%s dark capture(s) left out of the picture (flash not fired?)", app.dark_captures)
+                assembled = good
+                app.capture_nbr = len(good)
+        if cfg.getboolean('PICTURE', 'auto_exposure'):
+            LOGGER.info("Correcting the exposure of the captures from the faces")
+            assembled = [tone.auto_exposure(capture, faces.detect(capture)) for capture in assembled]
+
         if app.capture_nbr in app.capture_choices:
             idx = app.capture_choices.index(app.capture_nbr)
         else:

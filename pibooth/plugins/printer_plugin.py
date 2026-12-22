@@ -17,7 +17,10 @@ class PrinterPlugin(object):
     def print_picture(self, cfg, app):
         LOGGER.info("Send final picture to printer")
         app.printer.print_file(app.previous_picture_file,
-                               cfg.getint('PRINTER', 'pictures_per_page'))
+                               cfg.getint('PRINTER', 'pictures_per_page'),
+                               adjust=(cfg.getfloat('PRINTER', 'print_gamma'),
+                                       cfg.getfloat('PRINTER', 'print_saturation'),
+                                       cfg.getfloat('PRINTER', 'print_sharpen')))
         app.count.printed += 1
         app.count.remaining_duplicates -= 1
 

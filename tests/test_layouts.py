@@ -179,3 +179,29 @@ def test_detect_real_faces():
     with Image.open(os.path.join(path, sorted(f for f in os.listdir(path) if f.startswith('capture'))[1])) as image:
         image.load()
         assert len(faces.detect(image)) >= 2
+
+
+def test_auto_exposure_brightens_dark_faces():
+    from pibooth.layouts import tone
+    image = Image.new('RGB', (200, 200), (40, 40, 40))
+    corrected = tone.auto_exposure(image, [(50, 50, 100, 100)])
+    level = tone.brightness(corrected, [(50, 50, 100, 100)])
+    assert 0.25 < level < 0.6, "Brighter, limited to about one stop"
+    assert tone.auto_exposure(Image.new('RGB', (50, 50), (128, 128, 128))).getpixel((0, 0))[0] in range(124, 133)
+
+
+def test_dark_capture():
+    from pibooth.layouts import tone
+    assert tone.is_dark(Image.new('RGB', (100, 100), (5, 5, 5)))
+    assert not tone.is_dark(Image.new('RGB', (100, 100), (90, 80, 70)))
+    image = Image.new('RGB', (100, 100), (5, 5, 5))
+    image.paste((250, 250, 250), (0, 0, 40, 40))  # Dark background, lit people
+    assert not tone.is_dark(image)
+
+
+def test_print_adjust_and_test_sheet():
+    from pibooth.layouts import tone
+    image = Image.new('RGB', (100, 100), (100, 60, 40))
+    assert tone.print_adjust(image, 0.8).getpixel((0, 0))[0] > 100
+    assert tone.print_adjust(image, 1.0, 1.0, 0.0).getpixel((0, 0)) == (100, 60, 40)
+    assert tone.test_sheet(image).size == (1181, 1748)

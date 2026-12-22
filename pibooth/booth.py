@@ -475,6 +475,34 @@ class PiApplication(object):
         return 0
 
 
+def print_test_sheet(config, photo=''):
+    """Create a print test sheet from the photo (the last raw capture by
+    default) and send it to the printer. Return the path of the sheet.
+    """
+    from PIL import Image  # pylint: disable=import-outside-toplevel
+    from pibooth.layouts import tone  # pylint: disable=import-outside-toplevel
+    if not photo:
+        candidates = []
+        for savedir in config.gettuple('GENERAL', 'directory', 'path'):
+            for root, _, files in os.walk(osp.join(savedir, 'raw')):
+                candidates += [osp.join(root, name) for name in files if name.lower().endswith('.jpg')]
+        if not candidates:
+            raise SystemExit("No capture found: give the path of a photo (pibooth --print-test PHOTO)")
+        photo = max(candidates, key=osp.getmtime)
+    with Image.open(photo) as image:
+        sheet = tone.test_sheet(image)
+    filename = osp.join(osp.dirname(config.filename), 'print-test.jpg')
+    sheet.save(filename, 'JPEG', quality=95, dpi=(300, 300))
+    LOGGER.info("Print test sheet created from '%s': %s", photo, filename)
+    printer = Printer(config.get('PRINTER', 'printer_name'), -1, config.gettyped('PRINTER', 'printer_options'))
+    if printer.is_installed():
+        printer.print_file(filename)
+        LOGGER.info("Print test sheet sent to the printer '%s'", printer.name)
+    else:
+        LOGGER.warning("No printer: print the sheet yourself")
+    return filename
+
+
 def main():
     """Application entry point.
     """
@@ -504,6 +532,10 @@ def main():
 
     parser.add_argument("--burnin-print", type=int, metavar='N', default=0,
                         help=u"burn-in test: print every N sessions (default: never print)")
+
+    parser.add_argument("--print-test", nargs='?', const='', default=None, metavar='PHOTO',
+                        help=u"create a print test sheet (gammas and saturations) from the photo (last capture by "
+                        "default) and send it to the printer")
 
     parser.add_argument("--nolog", action='store_true', default=False,
                         help=u"don't save console output in a file (avoid filling the /tmp directory)")
@@ -561,6 +593,8 @@ def main():
     elif options.reset:
         config.save(default=True)
         plugin_manager.hook.pibooth_reset(cfg=config, hard=True)
+    elif options.print_test is not None:
+        print_test_sheet(config, options.print_test)
     else:
         LOGGER.info("Starting the photo booth application %s", GPIO_INFO)
         app = PiApplication(config, plugin_manager)
