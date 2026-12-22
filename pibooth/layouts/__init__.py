@@ -313,6 +313,20 @@ class Renderer(object):
         ImageDraw.Draw(tile).polygon(vertices, fill=self.color(element['color']))
         self.paste(page, tile, (x + w / 2, y + h / 2), element.get('rotate', 0))
 
+    def draw_rays(self, page, element):
+        """Light rays from a point (x, y) over the whole page.
+        """
+        cx, cy = element.get('x', 0.5) * self.width, element.get('y', 0) * self.height
+        count = element.get('count', 24)
+        length = 2 * max(self.width, self.height)
+        tile = Image.new('RGBA', page.size, (0, 0, 0, 0))
+        draw = ImageDraw.Draw(tile)
+        for i in range(count):
+            a1, a2 = 2 * math.pi * i / count, 2 * math.pi * (i + 0.5) / count
+            draw.polygon([(cx, cy), (cx + length * math.cos(a1), cy + length * math.sin(a1)),
+                          (cx + length * math.cos(a2), cy + length * math.sin(a2))], fill=self.color(element['color']))
+        page.alpha_composite(tile)
+
     def draw_dots(self, page, element):
         step = max(4, int(element.get('step', 0.035) * self.width))
         radius = max(1, int(element.get('size', 0.002) * self.width))
@@ -353,7 +367,13 @@ class Renderer(object):
         tile = Image.new('RGBA', (w, h), self.color(element.get('border_color', '#FFFFFF')))
         tile.paste(photo, (border, border))
         radius = int(element.get('radius', 0) * self.width)
-        if radius:
+        if element.get('shape') == 'arch':  # Church window: half circle on top
+            mask = Image.new('L', (w, h), 0)
+            draw = ImageDraw.Draw(mask)
+            draw.ellipse((0, 0, w - 1, w - 1), fill=255)
+            draw.rectangle((0, w // 2, w - 1, h - 1), fill=255)
+            tile.putalpha(mask)
+        elif radius:
             mask = Image.new('L', (w, h), 0)
             ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=255)
             tile.putalpha(mask)
