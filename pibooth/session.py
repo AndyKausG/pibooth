@@ -27,6 +27,9 @@ class Session(object):
     :type closed: bool
     :attr aborted: True when the session was closed because of an error
     :type aborted: bool
+    :attr url: address where the guests get the pictures of the session, set
+               by the plugin publishing them (``None`` if not published)
+    :type url: str
     """
 
     def __init__(self, max_captures=None):
@@ -36,6 +39,7 @@ class Session(object):
         self.max_captures = max_captures
         self.closed = False
         self.aborted = False
+        self.url = None
 
     def __repr__(self):
         return "Session({}, captures={}, closed={})".format(self.id, self.captures_count, self.closed)

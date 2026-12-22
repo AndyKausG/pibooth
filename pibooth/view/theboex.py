@@ -404,6 +404,56 @@ class QrCodeBackground(TheBoexBackground):
         self.build_wordmark()
 
 
+class ResultBackground(TheBoexBackground):
+
+    """Last view of a session: the final picture as a tilted polaroid on the
+    left, the QR code giving access to the pictures on the right (or a big
+    thank you when the pictures are not published), confetti around.
+    """
+
+    def __init__(self, pil_image, qr_data=None):
+        TheBoexBackground.__init__(self, "finished")
+        self.picture = pil_image
+        self.qr_data = qr_data
+
+    def __str__(self):
+        return "{}({}:{}:{})".format(self.__class__.__name__, id(self.picture), self.qr_data, self._text)
+
+    def build_polaroid(self, box):
+        """Return the picture in a white frame fitting ``box`` (width, height).
+        """
+        border = max(8, box[0] // 24)
+        scale = min((box[0] - 2 * border) / self.picture.width, (box[1] - 4 * border) / self.picture.height)
+        size = (max(1, int(self.picture.width * scale)), max(1, int(self.picture.height * scale)))
+        image = self.picture.convert('RGB').resize(size)
+        photo = pygame.image.fromstring(image.tobytes(), size, 'RGB')
+        frame = pygame.Surface((size[0] + 2 * border, size[1] + 4 * border), pygame.SRCALPHA)
+        frame.fill(WHITE)
+        frame.blit(photo, (border, border))
+        return frame
+
+    def build(self):
+        width, height = self._rect.size
+        self.add(confetti((width, height), count=60, seed=9, colors=(LEMON, WHITE, PINK, CYAN)), topleft=(0, 0))
+        frame = self.build_polaroid((int(width * 0.44), int(height * 0.8)))
+        self.add(pygame.transform.rotozoom(frame, 4, 1), center=(int(width * 0.27), int(height * 0.53)))
+
+        if self.qr_data:
+            title = sticker_text((get_translated_text('qrcode') or '').upper(), (int(width * 0.42), int(height * 0.2)),
+                                 LEMON, max_chars=14)
+            self.add(title, topleft=(int(width * 0.54), int(height * 0.08)))
+            card = pygame.Surface((int(height * 0.6), int(height * 0.6)), pygame.SRCALPHA)
+            pygame.draw.rect(card, WHITE, card.get_rect(), border_radius=int(height * 0.04))
+            code = qrcode_surface(self.qr_data, int(height * 0.5))
+            card.blit(code, code.get_rect(center=card.get_rect().center))
+            self.add(pygame.transform.rotozoom(card, -3, 1), center=(int(width * 0.75), int(height * 0.62)))
+        else:
+            text = sticker_text((self._text or '').upper(), (int(width * 0.4), int(height * 0.4)), LEMON,
+                                angle=6, max_chars=10)
+            self.add(text, center=(int(width * 0.75), int(height * 0.5)))
+        self.build_wordmark()
+
+
 class OopsBackground(TheBoexBackground):
 
     """Error view (shown 2 seconds before going back to the start).

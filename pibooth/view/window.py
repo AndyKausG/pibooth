@@ -349,11 +349,22 @@ class PiWindow(object):
         if pil_image:
             self._update_foreground(pil_image, self.LEFT)
 
-    def show_finished(self, pil_image=None):
-        """Show finished view (image resized fullscreen).
+    def show_finished(self, pil_image=None, qr_data=None):
+        """Show finished view (image resized fullscreen). A theme may show
+        the picture with the QR code giving access to the pictures of the
+        session (``qr_data``, an URL).
         """
         self._capture_number = (0, self._capture_number[1])
-        if pil_image:
+        if pil_image and hasattr(self.views, 'ResultBackground'):
+            # One view per picture: forget the previous ones, never shown again
+            for key in [key for key in self._buffered_images
+                        if isinstance(key, str) and key.startswith('ResultBackground(')]:
+                del self._buffered_images[key]
+            if self._current_foreground:
+                self._buffered_images.pop(id(self._current_foreground[0]), None)
+                self._current_foreground = None
+            self._update_background(self.views.ResultBackground(pil_image, qr_data))
+        elif pil_image:
             bg = self.views.FinishedWithImageBackground(pil_image.size)
             if self._buffered_images.get(str(bg), bg).foreground_size != pil_image.size:
                 self._buffered_images.pop(str(bg))  # Drop cache, foreground size ratio has changed

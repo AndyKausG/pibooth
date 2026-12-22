@@ -150,3 +150,18 @@ def test_qrcode_theboex_keeps_one_view_in_cache(theboex_win):
 
 def test_theboex_capture_view(theboex_win):
     theboex_win.set_capture_number(1, 3)
+
+
+@pytest.mark.parametrize('qr_data', [None, 'https://s.theboex.de/abc'])
+def test_theboex_result_view(theboex_win, captures_portrait, qr_data):
+    theboex_win.show_finished(captures_portrait[0], qr_data)
+    if theboex_win.views.name == 'theboex':
+        assert type(theboex_win._current_background).__name__ == 'ResultBackground'
+    theboex_win.show_finished(captures_portrait[1], qr_data)
+    keys = [key for key in theboex_win._buffered_images
+            if isinstance(key, str) and key.startswith('ResultBackground(')]
+    assert len(keys) <= 1, "Only the last result view shall be kept"
+
+
+def test_default_finished_view_ignores_qrcode(init, captures_portrait):
+    loop(WIN.show_finished, captures_portrait[0], 'https://s.theboex.de/abc')
