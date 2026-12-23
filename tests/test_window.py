@@ -165,3 +165,16 @@ def test_theboex_result_view(theboex_win, captures_portrait, qr_data):
 
 def test_default_finished_view_ignores_qrcode(init, captures_portrait):
     loop(WIN.show_finished, captures_portrait[0], 'https://s.theboex.de/abc')
+
+
+def test_delete_button_and_confirmation(init):
+    WIN.show_finished()
+    assert WIN.delete_button is None
+    WIN.show_delete_button("Ups, löschen")
+    width, _ = WIN.surface.get_size()
+    assert WIN.delete_button.right < width and WIN.delete_button.top < 60
+    WIN.update()
+    assert WIN.delete_button is not None, "Kept when the same view is repainted"
+    WIN.show_delete_confirm()
+    assert WIN.delete_button is None, "Removed with the view"
+    WIN.show_deleted()

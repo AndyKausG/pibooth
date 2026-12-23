@@ -16,11 +16,11 @@ class PrinterPlugin(object):
 
     def print_picture(self, cfg, app):
         LOGGER.info("Send final picture to printer")
-        app.printer.print_file(app.previous_picture_file,
-                               cfg.getint('PRINTER', 'pictures_per_page'),
-                               adjust=(cfg.getfloat('PRINTER', 'print_gamma'),
-                                       cfg.getfloat('PRINTER', 'print_saturation'),
-                                       cfg.getfloat('PRINTER', 'print_sharpen')))
+        adjust = (cfg.getfloat('PRINTER', 'print_gamma'), cfg.getfloat('PRINTER', 'print_saturation'),
+                  cfg.getfloat('PRINTER', 'print_sharpen'))
+        jobs = app.printer.print_file(app.previous_picture_file, cfg.getint('PRINTER', 'pictures_per_page'),
+                                      adjust=adjust)
+        app.print_jobs = list(getattr(app, 'print_jobs', None) or []) + list(jobs or [])
         app.count.printed += 1
         app.count.remaining_duplicates -= 1
         # Counted down for each printed sheet, reset when a cassette is inserted
@@ -60,6 +60,15 @@ class PrinterPlugin(object):
     @pibooth.hookimpl
     def state_processing_enter(self, cfg, app):
         app.count.remaining_duplicates = cfg.getint('PRINTER', 'max_duplicates')
+        app.print_jobs = []
+
+    @pibooth.hookimpl
+    def pibooth_session_delete(self, cfg, app):
+        jobs = getattr(app, 'print_jobs', None) or []
+        if jobs and app.printer.is_installed():
+            cancelled = app.printer.cancel_jobs(jobs)
+            LOGGER.info("Deleted picture: %s of %s print job(s) cancelled", cancelled, len(jobs))
+        app.print_jobs = []
 
     @pibooth.hookimpl
     def state_processing_do(self, cfg, app):

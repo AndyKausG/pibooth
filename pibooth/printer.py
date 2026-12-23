@@ -139,8 +139,7 @@ class Printer(object):
                 with Image.open(filename) as picture:
                     tone.print_adjust(picture, *adjust).save(fp.name, 'JPEG', quality=95,
                                                              dpi=picture.info.get('dpi', (300, 300)))
-                self.print_file(fp.name, copies)
-            return
+                return self.print_file(fp.name, copies)
 
         if copies > 1:
             with tempfile.NamedTemporaryFile(suffix=osp.basename(filename)) as fp:
@@ -150,10 +149,23 @@ class Printer(object):
                 # are the one necessary to render several pictures on same page.
                 factory.set_margin(2)
                 factory.save(fp.name)
-                self._conn.printFile(self.name, fp.name, osp.basename(filename), self.options)
+                job = self._conn.printFile(self.name, fp.name, osp.basename(filename), self.options)
         else:
-            self._conn.printFile(self.name, filename, osp.basename(filename), self.options)
+            job = self._conn.printFile(self.name, filename, osp.basename(filename), self.options)
         LOGGER.debug("File '%s' sent to the printer with options %s", filename, self.options)
+        return [job] if job else []
+
+    def cancel_jobs(self, jobs):
+        """Cancel the given print jobs (those not yet printed). Return the
+        number of jobs cancelled."""
+        cancelled = 0
+        for job in jobs or []:
+            try:
+                self._conn.cancelJob(job)
+                cancelled += 1
+            except Exception as ex:  # pylint: disable=broad-except
+                LOGGER.info("Print job %s not cancelled (%s)", job, ex)
+        return cancelled
 
     def cancel_all_tasks(self):
         """Cancel all tasks in the queue.

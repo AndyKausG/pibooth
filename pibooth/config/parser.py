@@ -182,6 +182,11 @@ DEFAULT = odict((
                 (4,
                  "How long is displayed the 'chosen' state:  (0 if never shown)",
                  "Chosen layout display time", [str(i) for i in range(0, 10)])),
+            ("delete_button",
+                (True,
+                 "Show an 'oops, delete' button on the final view: the guests remove a picture they do not want "
+                 "(print cancelled if not started, upload stopped)",
+                 None, None)),
             ("another_delay",
                 (15,
                  "On 'another' state (session mode): how long to wait for an answer in seconds before closing the session",

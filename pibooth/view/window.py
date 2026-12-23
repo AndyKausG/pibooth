@@ -100,6 +100,8 @@ class PiWindow(object):
 
         self._buffered_images = {}
         self._current_background = None
+        self.delete_button = None
+        self._delete_label = ''
         self._current_foreground = None
         self._print_number = 0
         self._print_failure = False
@@ -156,6 +158,8 @@ class PiWindow(object):
     def _update_background(self, bkgd):
         """Show image on the background.
         """
+        if bkgd is not self._current_background:
+            self.delete_button = None  # Only on the view it was added to
         self._current_background = self._buffered_images.setdefault(str(bkgd), bkgd)
         self._current_background.set_color(self.bg_color)
         self._current_background.set_outlines(self.debug)
@@ -270,6 +274,41 @@ class PiWindow(object):
             self._update_print_number()
         if self._current_foreground:
             self._update_foreground(*self._current_foreground)
+        self._draw_delete_button()
+
+    def show_delete_button(self, label):
+        """Draw the 'oops, delete' button over the current view (top right
+        corner). Its rectangle is ``delete_button``."""
+        width, height = self.surface.get_size()
+        size = (int(width * 0.24), int(height * 0.11))
+        margin = int(min(width, height) * 0.03)
+        self.delete_button = pygame.Rect(width - size[0] - margin, margin, size[0], size[1])
+        self._delete_label = label
+        self._draw_delete_button()
+
+    def _draw_delete_button(self):
+        rect = getattr(self, 'delete_button', None)
+        if not rect:
+            return
+        radius = rect.height // 2
+        pygame.draw.rect(self.surface, (255, 255, 255), rect, border_radius=radius)
+        pygame.draw.rect(self.surface, (200, 30, 40), rect, width=max(2, rect.height // 14), border_radius=radius)
+        inner = rect.inflate(-rect.height * 0.6, -rect.height * 0.4)
+        font = fonts.get_pygame_font(self._delete_label, fonts.CURRENT, inner.width, inner.height)
+        label = font.render(self._delete_label, True, (200, 30, 40))
+        self.surface.blit(label, label.get_rect(center=rect.center))
+
+    def show_delete_confirm(self):
+        """Ask the guests whether the picture shall be deleted (left: yes)."""
+        self._capture_number = (0, self._capture_number[1])
+        if self._current_foreground:
+            self._buffered_images.pop(id(self._current_foreground[0]), None)
+            self._current_foreground = None
+        self._update_background(self.views.DeleteBackground(self.arrow_location, self.arrow_offset))
+
+    def show_deleted(self):
+        """Confirm that the picture is deleted."""
+        self._update_background(self.views.DeletedBackground())
 
     def show_oops(self):
         """Show failure view in case of exception.

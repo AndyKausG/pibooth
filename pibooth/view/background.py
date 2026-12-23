@@ -478,8 +478,11 @@ class AnotherBackground(Background):
     ('no') to the printer button, as for the layout choice.
     """
 
-    def __init__(self, arrow_location=ARROW_BOTTOM, arrow_offset=0):
-        Background.__init__(self, "another")
+    yes_key = 'another_yes'
+    no_key = 'another_no'
+
+    def __init__(self, arrow_location=ARROW_BOTTOM, arrow_offset=0, name="another"):
+        Background.__init__(self, name)
         self.arrow_location = arrow_location
         self.arrow_offset = arrow_offset
         self.left_arrow = None
@@ -513,8 +516,8 @@ class AnotherBackground(Background):
         Background.resize_texts(self, rect)
 
         half = self._rect.width // 2
-        for text, left in ((get_translated_text('another_yes'), 0),
-                           (get_translated_text('another_no'), half)):
+        for text, left in ((get_translated_text(self.yes_key), 0),
+                           (get_translated_text(self.no_key), half)):
             if text:
                 rect = pygame.Rect(left + 2 * self._text_border, top + self._rect.height * 0.4,
                                    half - 4 * self._text_border, self._rect.height * 0.3)
@@ -801,3 +804,21 @@ class SelfTestBackground(Background):
         for i, problem in enumerate(self.problems):
             line = pygame.Rect(top.left, top.bottom + border + i * line_h, top.width, line_h - border // 2)
             self._write_text("• " + problem, line, 'center-left')
+
+
+class DeleteBackground(AnotherBackground):
+
+    """Confirmation of the 'oops, delete' button: left deletes, right keeps.
+    """
+
+    yes_key = 'delete_yes'
+    no_key = 'delete_no'
+
+    def __init__(self, arrow_location=ARROW_BOTTOM, arrow_offset=0):
+        AnotherBackground.__init__(self, arrow_location, arrow_offset, name="delete_confirm")
+
+
+class DeletedBackground(Background):
+
+    def __init__(self):
+        Background.__init__(self, "deleted")

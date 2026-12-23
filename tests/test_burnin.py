@@ -161,3 +161,17 @@ def test_paper_counter_counts_down(tmpdir):
 def test_selftest_runs_at_startup(tmpdir):
     app, burnin, camera = run_burnin(tmpdir, 1)
     assert {'camera', 'disk', 'clock'} <= {check.name for check in app.selftest}
+
+
+def test_delete_the_picture_of_the_session(tmpdir):
+    import os.path as osp
+    app, burnin, camera = run_burnin(tmpdir, 1)
+    # Back on the start view: restore the state of the final view
+    picture = [f for f in tmpdir.join('pictures').listdir() if f.ext == '.jpg'][0]
+    app.capture_date = picture.basename.split('_')[0]
+    app.previous_picture_file = str(picture)
+    rawdir = osp.join(str(tmpdir.join('pictures')), 'raw', app.capture_date)
+    assert osp.isdir(rawdir)
+    app._pm.hook.pibooth_session_delete(cfg=app._config, app=app)
+    assert not picture.exists() and not osp.exists(rawdir)
+    assert app.previous_picture_file is None

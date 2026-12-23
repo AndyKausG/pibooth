@@ -62,8 +62,11 @@ class AnotherBackground(ComicBackground):
     sticker for done (right half).
     """
 
-    def __init__(self, arrow_location=None, arrow_offset=0):
-        ComicBackground.__init__(self, "another")
+    yes_key = 'another_yes'
+    no_key = 'another_no'
+
+    def __init__(self, arrow_location=None, arrow_offset=0, name="another"):
+        ComicBackground.__init__(self, name)
 
     def build(self):
         width, height = self._rect.size
@@ -73,12 +76,12 @@ class AnotherBackground(ComicBackground):
         self.add(title, midtop=(width // 2, int(height * 0.17)))
 
         burst = starburst(int(height * 0.24), LEMON, points=16, angle=4)
-        label = text_surface(get_translated_text('another_yes').upper(),
+        label = text_surface(get_translated_text(self.yes_key).upper(),
                              (int(burst.get_width() * 0.55), int(burst.get_height() * 0.3)), BLACK)
         burst.blit(label, label.get_rect(center=burst.get_rect().center))
         self.add(pygame.transform.rotozoom(burst, 8, 1), center=(width // 4, int(height * 0.67)))
 
-        done = pill((int(width * 0.36), int(height * 0.24)), CYAN, get_translated_text('another_no'),
+        done = pill((int(width * 0.36), int(height * 0.24)), CYAN, get_translated_text(self.no_key),
                     BLACK, angle=-6)
         self.add(done, center=(3 * width // 4, int(height * 0.67)))
         self.build_wordmark()
@@ -129,3 +132,14 @@ class OopsBackground(ComicBackground):
                             max_chars=30)
         self.add(text, center=(width // 2, height // 2))
         self.build_wordmark()
+
+
+class DeleteBackground(AnotherBackground):
+
+    """Confirmation of the 'oops, delete' button: left deletes, right keeps."""
+
+    yes_key = 'delete_yes'
+    no_key = 'delete_no'
+
+    def __init__(self, arrow_location=None, arrow_offset=0):
+        AnotherBackground.__init__(self, arrow_location, arrow_offset, name="delete_confirm")

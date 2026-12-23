@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import os
+import shutil
 import os.path as osp
 import itertools
 from datetime import datetime
@@ -137,6 +138,22 @@ class PicturePlugin(object):
         if cfg.getfloat('WINDOW', 'wait_picture_delay') > 0 and self.picture_destroy_timer.is_timeout()\
                 and app.previous_picture_file:
             self._reset_vars(app)
+
+    @pibooth.hookimpl
+    def pibooth_session_delete(self, cfg, app):
+        """Remove the files of the session and forget the picture (it would
+        be shown on the start view)."""
+        for savedir in cfg.gettuple('GENERAL', 'directory', 'path'):
+            picture = osp.join(savedir, app.picture_filename)
+            if osp.isfile(picture):
+                os.remove(picture)
+            rawdir = osp.join(savedir, "raw", app.capture_date)
+            if osp.isdir(rawdir):
+                shutil.rmtree(rawdir, ignore_errors=True)
+        LOGGER.info("Picture of the session deleted by the guests")
+        app.previous_picture = self.second_previous_picture
+        app.previous_picture_file = None
+        app.previous_animated = None
 
     @pibooth.hookimpl
     def state_processing_enter(self, app):

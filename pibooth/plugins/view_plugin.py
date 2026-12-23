@@ -2,7 +2,8 @@
 
 import pygame
 import pibooth
-from pibooth.utils import LOGGER, get_crash_message, PoolingTimer
+from pibooth.language import get_translated_text
+from pibooth.utils import LOGGER, get_crash_message, PoolingTimer, get_event_pos
 
 
 class ViewPlugin(object):
@@ -16,6 +17,7 @@ class ViewPlugin(object):
         self._pm = plugin_manager
         self.count = 0
         self.forgotten = False
+        self.delete_step = None
         # Seconds to display the failed message
         self.failed_view_timer = PoolingTimer(2)
         # Seconds between each animated frame
@@ -210,10 +212,16 @@ class ViewPlugin(object):
                 win.set_print_number(len(app.printer.get_all_tasks()), not app.printer.is_ready())
             return 'finish'
 
+    def _show_result(self, cfg, app, win):
+        win.show_finished(app.previous_picture, getattr(app.session, 'url', None))
+        if cfg.getboolean('WINDOW', 'delete_button') and app.previous_picture_file:
+            win.show_delete_button(get_translated_text('delete_button') or 'Delete')
+
     @pibooth.hookimpl
     def state_finish_enter(self, cfg, app, win):
+        self.delete_step = None
         if cfg.getfloat('WINDOW', 'finish_picture_delay') > 0 and not self.forgotten:
-            win.show_finished(app.previous_picture, getattr(app.session, 'url', None))
+            self._show_result(cfg, app, win)
             timeout = cfg.getfloat('WINDOW', 'finish_picture_delay')
         else:
             win.show_finished()
@@ -222,6 +230,37 @@ class ViewPlugin(object):
         # Reset timeout in case of settings changed
         self.finish_timer.timeout = timeout
         self.finish_timer.start()
+
+    @staticmethod
+    def _touched(win, rect, events):
+        for event in events:
+            if (event.type == pygame.MOUSEBUTTONUP and event.button in (1, 2, 3)) or event.type == pygame.FINGERUP:
+                if rect.collidepoint(get_event_pos(win.get_rect().size, event)):
+                    return True
+        return False
+
+    def _restart_finish_timer(self, timeout):
+        self.finish_timer.timeout = timeout
+        self.finish_timer.start()
+
+    @pibooth.hookimpl
+    def state_finish_do(self, cfg, app, win, events):
+        """'Oops, delete' button: ask, then delete the picture of the session."""
+        if self.delete_step is None:
+            if win.delete_button and self._touched(win, win.delete_button, events):
+                self.delete_step = 'confirm'
+                win.show_delete_confirm()
+                self._restart_finish_timer(max(10.0, cfg.getfloat('WINDOW', 'another_delay')))
+        elif self.delete_step == 'confirm':
+            if app.find_capture_event(events):  # Left: yes
+                self._pm.hook.pibooth_session_delete(cfg=cfg, app=app)
+                self.delete_step = 'deleted'
+                win.show_deleted()
+                self._restart_finish_timer(3)
+            elif app.find_print_event(events):  # Right: keep it
+                self.delete_step = None
+                self._show_result(cfg, app, win)
+                self._restart_finish_timer(cfg.getfloat('WINDOW', 'finish_picture_delay'))
 
     @pibooth.hookimpl
     def state_finish_validate(self):

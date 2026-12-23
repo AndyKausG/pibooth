@@ -297,17 +297,20 @@ class AnotherBackground(TheBoexBackground):
     half), white outlined pill for done (right half).
     """
 
-    def __init__(self, arrow_location=None, arrow_offset=0):
-        TheBoexBackground.__init__(self, "another")
+    yes_key = 'another_yes'
+    no_key = 'another_no'
+
+    def __init__(self, arrow_location=None, arrow_offset=0, name="another"):
+        TheBoexBackground.__init__(self, name)
 
     def build(self):
         width, height = self._rect.size
         title = text_surface((self._text or '').upper(), (int(width * 0.86), int(height * 0.34)), LEMON)
         self.add(title, midtop=(width // 2, int(height * 0.16)))
         size = (width // 2 - 2 * self.margin, int(height * 0.26))
-        self.add(pill(size, LEMON, get_translated_text('another_yes'), BLACK),
+        self.add(pill(size, LEMON, get_translated_text(self.yes_key), BLACK),
                  topleft=(self.margin, int(height * 0.62)))
-        self.add(pill(size, BLACK, get_translated_text('another_no'), WHITE, border=WHITE),
+        self.add(pill(size, BLACK, get_translated_text(self.no_key), WHITE, border=WHITE),
                  topleft=(width // 2 + self.margin, int(height * 0.62)))
         self.build_wordmark()
 
@@ -467,3 +470,22 @@ class OopsBackground(TheBoexBackground):
         text = text_surface((self._text or '').upper(), (int(width * 0.8), int(height * 0.16)), WHITE)
         self.add(text, center=(width // 2, height // 2))
         self.build_wordmark()
+
+
+class DeleteBackground(AnotherBackground):
+
+    """Confirmation of the 'oops, delete' button: left deletes, right keeps."""
+
+    yes_key = 'delete_yes'
+    no_key = 'delete_no'
+
+    def __init__(self, arrow_location=None, arrow_offset=0):
+        AnotherBackground.__init__(self, arrow_location, arrow_offset, name="delete_confirm")
+
+
+class DeletedBackground(ProcessingBackground):
+
+    """The picture is deleted: yellow ground, big black text."""
+
+    def __init__(self):
+        TheBoexBackground.__init__(self, "deleted")  # pylint: disable=non-parent-init-called

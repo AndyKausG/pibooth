@@ -113,3 +113,11 @@ def test_notification_error_is_logged(printer, monkeypatch, caplog):
     monkeypatch.setattr(pygame.event, 'post', raise_error)
     printer._on_event(printer_drivers.CupsNotificationMock())
     assert "Error while handling printer event" in caplog.text
+
+
+def test_print_file_returns_the_job_and_cancels_it(printer, cups_conn, fond_path):
+    jobs = printer.print_file(fond_path)
+    assert len(jobs) == 1 and jobs[0] in cups_conn.jobs
+    assert printer.cancel_jobs(jobs) == 1
+    assert jobs[0] not in cups_conn.jobs
+    assert printer.cancel_jobs(jobs) == 0, "Already gone (printed or cancelled)"

@@ -104,6 +104,19 @@ def pibooth_session_close(cfg, app):
     """
 
 
+@hookspec
+def pibooth_session_delete(cfg, app):
+    """Actions performed when the guests delete the picture of the session
+    they just took ('oops, delete' button of the final view): cancel the print,
+    remove the files, stop the upload... ``app.previous_picture_file`` and
+    ``app.capture_date`` name the files of the session, ``app.session`` is
+    the closed session.
+
+    :param cfg: application configuration
+    :param app: application instance
+    """
+
+
 # --- FailSafe State -----------------------------------------------------------
 
 

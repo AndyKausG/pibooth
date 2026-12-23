@@ -35,6 +35,11 @@ class CupsConnectionMock:
         self.printed_files.append((name, filename, options))
         return self._job_id
 
+    def cancelJob(self, job_id):
+        if job_id not in self.jobs:
+            raise RuntimeError("No job {}".format(job_id))
+        del self.jobs[job_id]
+
     def cancelAllJobs(self, name):
         self.jobs.clear()
 
